@@ -17,6 +17,19 @@ const btnLogin = document.getElementById("btn-login");
 const btnLoginText = document.getElementById("btn-login-text");
 const elSocialProofText = document.getElementById("social-proof-text");
 
+let redirecionando = false;
+let socialProofIniciado = false;
+
+function irParaVotacao() {
+  if (redirecionando) return;
+  redirecionando = true;
+  window.location.replace("./votar.html");
+}
+
+function revelarCapa() {
+  document.body.classList.remove("auth-checking");
+}
+
 // ==================================================
 // 1. COUNTDOWN TIMER
 // ==================================================
@@ -47,6 +60,9 @@ const timerInterval = setInterval(atualizarCountdown, 1000);
 // 2. SOCIAL PROOF DINÂMICO (Firestore: meta/estatisticas)
 // ==================================================
 function iniciarSocialProof() {
+  if (socialProofIniciado) return;
+  socialProofIniciado = true;
+
   const statsRef = doc(db, "meta", "estatisticas");
 
   onSnapshot(
@@ -66,40 +82,58 @@ function iniciarSocialProof() {
       }
     },
     (error) => {
-      // Enquanto o Firestore estiver em modo de produção sem a regra de leitura pública
-      // para meta/estatisticas, cai neste fallback sem quebrar a página.
       console.warn("Não foi possível ler meta/estatisticas:", error.code);
       elSocialProofText.textContent = "Votação aberta • Falta você!";
     }
   );
 }
 
-iniciarSocialProof();
+// ==================================================
+// 3. CONTROLE DE SESSÃO E REDIRECIONAMENTO
+// ==================================================
+onAuthStateChanged(
+  auth,
+  (user) => {
+    if (user) {
+      irParaVotacao();
+      return;
+    }
+
+    revelarCapa();
+    iniciarSocialProof();
+  },
+  (error) => {
+    console.error("Erro ao verificar sessão em index.html:", error.code, error.message);
+    revelarCapa();
+    iniciarSocialProof();
+  }
+);
+
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted && auth.currentUser) {
+    irParaVotacao();
+  }
+});
 
 // ==================================================
-// 3. LOGIN COM GOOGLE
+// 4. LOGIN COM GOOGLE
 // ==================================================
 btnLogin.addEventListener("click", async () => {
   btnLogin.disabled = true;
   btnLoginText.textContent = "Conectando...";
 
   try {
-    const result = await signInWithPopup(auth, googleProvider);
-    console.log("Usuário autenticado:", result.user.displayName, result.user.uid);
+    await signInWithPopup(auth, googleProvider);
+    irParaVotacao();
   } catch (error) {
     console.error("Erro no login com Google:", error.code, error.message);
     btnLoginText.textContent = "Entrar com Google para votar";
-    alert("Não foi possível fazer login. Verifique se o pop-up não foi bloqueado.");
-  } finally {
     btnLogin.disabled = false;
-  }
-});
 
-onAuthStateChanged(auth, (user) => {
-  if (user) {
-    const primeiroNome = user.displayName ? user.displayName.split(" ")[0] : "amigo";
-    btnLoginText.textContent = `Logado como ${primeiroNome} (Ir para votação)`;
-  } else {
-    btnLoginText.textContent = "Entrar com Google para votar";
+    if (error.code === "auth/popup-blocked") {
+      alert("O navegador bloqueou o pop-up de login. Permita pop-ups para este site ou abra o link no Chrome/Safari.");
+    } else if (error.code !== "auth/popup-closed-by-user") {
+      alert("Não foi possível fazer login. Se estiver abrindo pelo WhatsApp, tente abrir no Chrome ou Safari.");
+    }
   }
 });
