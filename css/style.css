@@ -1,0 +1,363 @@
+:root {
+  /* Paleta principal (ajuste os tons aqui) */
+  --bg-dark: #090506;
+  --bg-burgundy: #21070c;
+
+  /* Tom mais escuro para o botão de login */
+  --btn-red-top: #7a101f;
+  --btn-red-bottom: #470610;
+  --btn-red-hover-top: #921527;
+  --btn-red-hover-bottom: #5a0a16;
+
+  /* Dourados */
+  --gold-bright: #fff1bf;
+  --gold-main: #d8b252;
+  --gold-dark: #8e6920;
+  --gold-border: rgba(216, 178, 82, 0.42);
+
+  /* Textos */
+  --text-main: #f5efe6;
+  --text-muted: #b9aba2;
+
+  /* Tipografia */
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  min-height: 100vh;
+  background-color: var(--bg-dark);
+  background-image:
+    radial-gradient(circle at 18% 35%, rgba(92, 12, 24, 0.45), transparent 52%),
+    radial-gradient(circle at 80% 20%, rgba(168, 122, 34, 0.14), transparent 45%);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+/* =========================
+   Layout Split-Screen
+   ========================= */
+.hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  min-height: 100vh;
+  align-items: center;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2rem;
+  padding: 2.5rem clamp(1.5rem, 4vw, 4rem);
+}
+
+/* Headline */
+.headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4.2vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: 0.04em;
+  background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold-main) 55%, var(--gold-dark) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.75));
+}
+
+.headline-year {
+  display: block;
+  font-size: clamp(2.5rem, 4.5vw, 4rem);
+}
+
+.subtitle {
+  margin-top: 0.85rem;
+  font-size: clamp(0.95rem, 1.2vw, 1.08rem);
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+/* =========================
+   Countdown Timer
+   ========================= */
+.countdown-wrapper {
+  width: 100%;
+  max-width: 470px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 0.75rem 0;
+  transition: all 0.25s ease;
+}
+
+/* Classe opcional: remova "placa-metalica" no HTML para testar sem a placa */
+.countdown-wrapper.placa-metalica {
+  padding: 1.45rem 1.75rem 1.65rem;
+  border-radius: 14px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(145deg, #252221 0%, #141212 52%, #0c0a0a 100%);
+  border: 1.5px solid var(--gold-main);
+  box-shadow:
+    inset 0 0 0 4px rgba(14, 11, 11, 0.85),
+    inset 0 0 0 5px rgba(216, 178, 82, 0.28),
+    0 18px 40px rgba(0, 0, 0, 0.65);
+}
+
+/* Header de Status */
+.countdown-header {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--gold-bright);
+}
+
+.countdown-header .star {
+  color: var(--gold-main);
+  font-size: 0.8rem;
+}
+
+.countdown-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  width: 100%;
+}
+
+/* Card Translúcido */
+.time-card {
+  flex: 1;
+  min-width: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 1rem 0.65rem 0.85rem;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255, 241, 191, 0.09) 0%, rgba(20, 10, 12, 0.52) 100%);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--gold-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 241, 191, 0.25),
+    0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* Dígito Dourado 3D */
+.time-digit {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.3vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1;
+  background: linear-gradient(180deg, #fff7d6 0%, #e6c05e 48%, #a67a21 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.9));
+}
+
+/* Rótulo de Tempo */
+.time-label {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--gold-bright);
+  opacity: 0.9;
+}
+
+/* Separador Discreto (apenas dois pontos) */
+.time-separator {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--gold-main);
+  opacity: 0.85;
+  padding-bottom: 0.55rem;
+  user-select: none;
+}
+
+.countdown-encerrado {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--gold-bright);
+  letter-spacing: 0.08em;
+  padding: 0.75rem 0;
+}
+
+/* =========================
+   CTA Principal & Social Proof
+   ========================= */
+.cta-area {
+  width: 100%;
+  max-width: 470px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.cta-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 1rem 1.5rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--gold-main);
+  background: linear-gradient(180deg, var(--btn-red-top) 0%, var(--btn-red-bottom) 100%);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 10px 28px rgba(71, 6, 16, 0.65);
+  transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cta-btn:hover {
+  background: linear-gradient(180deg, var(--btn-red-hover-top) 0%, var(--btn-red-hover-bottom) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 12px 32px rgba(122, 16, 31, 0.55);
+  transform: translateY(-1px);
+}
+
+.cta-btn:active {
+  transform: translateY(0);
+}
+
+.cta-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.google-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  background: #ffffff;
+  border-radius: 50%;
+  padding: 3px;
+}
+
+.social-proof {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.proof-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold-main);
+  box-shadow: 0 0 8px var(--gold-main);
+}
+
+/* =========================
+   Visual Showcase (Direita)
+   ========================= */
+.hero-visual {
+  position: relative;
+  align-self: stretch;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.visual-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.visual-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Se cortar o javali ou a base "CUWARDS 2026", ajuste aqui (ex: center 60%) */
+  object-position: center;
+  display: block;
+}
+
+/* Degradê para fundir a borda esquerda da imagem com o fundo escuro */
+.visual-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, var(--bg-dark) 0%, rgba(9, 5, 6, 0.45) 18%, transparent 40%),
+    linear-gradient(180deg, rgba(9, 5, 6, 0.35) 0%, transparent 18%, transparent 82%, rgba(9, 5, 6, 0.5) 100%);
+  pointer-events: none;
+}
+
+/* =========================
+   Responsividade (Celular)
+   ========================= */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .hero-visual {
+    order: -1;
+    height: 42vh;
+    min-height: 280px;
+    max-height: 420px;
+  }
+
+  .visual-frame::before {
+    background: linear-gradient(180deg, transparent 50%, var(--bg-dark) 100%);
+  }
+
+  .hero-content {
+    padding: 1.25rem 1.25rem 2.75rem;
+    gap: 1.5rem;
+  }
+
+  .countdown-wrapper.placa-metalica {
+    padding: 1.15rem 1rem 1.3rem;
+  }
+
+  .time-card {
+    min-width: 76px;
+    padding: 0.85rem 0.4rem 0.7rem;
+  }
+}
