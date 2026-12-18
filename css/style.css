@@ -4,10 +4,10 @@
   --bg-burgundy: #21070c;
 
   /* Tom mais escuro para o botão de login */
-  --btn-red-top: #7a101f;
+  --btn-red-top: #4e0b14;
   --btn-red-bottom: #470610;
   --btn-red-hover-top: #921527;
-  --btn-red-hover-bottom: #5a0a16;
+  --btn-red-hover-bottom: #29040a;
 
   /* Dourados */
   --gold-bright: #fff1bf;
@@ -34,32 +34,52 @@ html, body {
   min-height: 100vh;
   background-color: var(--bg-dark);
   background-image:
-    radial-gradient(circle at 18% 35%, rgba(92, 12, 24, 0.45), transparent 52%),
-    radial-gradient(circle at 80% 20%, rgba(168, 122, 34, 0.14), transparent 45%);
+    radial-gradient(circle at 18% 42%, rgba(92, 12, 24, 0.5), transparent 48%),
+    radial-gradient(circle at 78% 18%, rgba(168, 122, 34, 0.16), transparent 45%);
   color: var(--text-main);
   font-family: var(--font-body);
   overflow-x: hidden;
 }
 
 /* =========================
-   Layout Split-Screen
+   Layout de Cena Única (Pôster)
    ========================= */
 .hero {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  min-height: 100vh;
+  position: relative;
+  display: flex;
   align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* Atmosfera contínua por cima do fade da imagem e por trás do texto */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 24% 48%, rgba(92, 12, 24, 0.24), transparent 45%),
+    linear-gradient(
+      90deg,
+      rgba(9, 5, 6, 0.68) 0%,
+      rgba(9, 5, 6, 0.36) 36%,
+      rgba(9, 5, 6, 0) 60%
+    );
+  pointer-events: none;
 }
 
 .hero-content {
   position: relative;
   z-index: 2;
+  width: clamp(440px, 50vw, 680px);
+  margin-left: clamp(0px, 3.5vw, 90px);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   gap: 2rem;
-  padding: 2.5rem clamp(1.5rem, 4vw, 4rem);
+  padding: 2.5rem clamp(1.5rem, 3.5vw, 3.5rem);
 }
 
 /* Headline */
@@ -73,7 +93,7 @@ html, body {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.75));
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.8));
 }
 
 .headline-year {
@@ -86,6 +106,7 @@ html, body {
   font-size: clamp(0.95rem, 1.2vw, 1.08rem);
   line-height: 1.55;
   color: var(--text-muted);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
 }
 
 /* =========================
@@ -274,8 +295,9 @@ html, body {
   gap: 0.55rem;
   padding: 0.45rem 1rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(9, 5, 6, 0.45);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   color: var(--text-muted);
   font-size: 0.85rem;
 }
@@ -289,19 +311,21 @@ html, body {
 }
 
 /* =========================
-   Visual Showcase (Direita)
+   Visual Showcase (Fundo à direita)
    ========================= */
 .hero-visual {
-  position: relative;
-  align-self: stretch;
-  min-height: 100vh;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(68%, 115vh);
+  z-index: 0;
   overflow: hidden;
 }
 
 .visual-frame {
   position: absolute;
   inset: 0;
-  z-index: 0;
 }
 
 .visual-frame img {
@@ -310,54 +334,170 @@ html, body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* Se cortar o javali ou a base "CUWARDS 2026", ajuste aqui (ex: center 60%) */
-  object-position: center;
+  /* Ajuste o segundo valor se quiser subir ou descer o enquadramento do javali e da base */
+  object-position: center 82%;
   display: block;
-}
 
-/* Degradê para fundir a borda esquerda da imagem com o fundo escuro */
-.visual-frame::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background:
-    linear-gradient(90deg, var(--bg-dark) 0%, rgba(9, 5, 6, 0.45) 18%, transparent 40%),
-    linear-gradient(180deg, rgba(9, 5, 6, 0.35) 0%, transparent 18%, transparent 82%, rgba(9, 5, 6, 0.5) 100%);
-  pointer-events: none;
+  /* Máscara longa de transparência para dissolver atrás da coluna da esquerda */
+  -webkit-mask-image:
+    linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.05) 7%,
+      rgba(0, 0, 0, 0.18) 14%,
+      rgba(0, 0, 0, 0.42) 21%,
+      rgba(0, 0, 0, 0.72) 28%,
+      rgba(0, 0, 0, 0.93) 34%,
+      #000 39%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.35) 0%,
+      #000 10%,
+      #000 90%,
+      rgba(0, 0, 0, 0.45) 100%
+    );
+  -webkit-mask-composite: source-in;
+
+  mask-image:
+    linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.05) 7%,
+      rgba(0, 0, 0, 0.18) 14%,
+      rgba(0, 0, 0, 0.42) 21%,
+      rgba(0, 0, 0, 0.72) 28%,
+      rgba(0, 0, 0, 0.93) 34%,
+      #000 39%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.35) 0%,
+      #000 10%,
+      #000 90%,
+      rgba(0, 0, 0, 0.45) 100%
+    );
+  mask-composite: intersect;
 }
 
 /* =========================
-   Responsividade (Celular)
+   Responsividade (Celular — Foto desfocada ao fundo)
    ========================= */
 @media (max-width: 900px) {
   .hero {
-    grid-template-columns: 1fr;
-    min-height: auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: hidden;
+  }
+
+  /* Topo e base mais escuros para leitura; centro mais aberto para destacar o rosto do javali */
+  .hero::after {
+    display: block;
+    background:
+      radial-gradient(circle at 50% 34%, rgba(9, 5, 6, 0.08) 0%, rgba(9, 5, 6, 0.58) 76%),
+      linear-gradient(
+        180deg,
+        rgba(9, 5, 6, 0.62) 0%,
+        rgba(9, 5, 6, 0.22) 22%,
+        rgba(9, 5, 6, 0.14) 36%,
+        rgba(9, 5, 6, 0.42) 56%,
+        rgba(9, 5, 6, 0.68) 100%
+      );
   }
 
   .hero-visual {
-    order: -1;
-    height: 42vh;
-    min-height: 280px;
-    max-height: 420px;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
   }
 
-  .visual-frame::before {
-    background: linear-gradient(180deg, transparent 50%, var(--bg-dark) 100%);
+  .visual-frame img {
+    /* Remove a máscara lateral do desktop */
+    -webkit-mask-image: none;
+    mask-image: none;
+
+    /* Ajuste o foco vertical (center 42%) e o nível de desfoque (blur) conforme o gosto */
+    object-position: center 42%;
+    filter: blur(1px) brightness(0.8) saturate(0.95);
+    /* Zoom leve para esconder as bordas esfumaçadas do blur */
+    transform: scale(1.95);
   }
 
   .hero-content {
-    padding: 1.25rem 1.25rem 2.75rem;
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin-left: 0;
+    justify-content: flex-start;
+    align-items: center;
+    padding: clamp(1rem, 2.5vh, 1.75rem) 1.25rem clamp(1.25rem, 3.5vh, 2rem);
     gap: 1.5rem;
   }
 
+  .headline {
+    font-size: clamp(4rem, 12vw, 2.75rem);
+  }
+
+  .headline-year {
+    font-size: clamp(4rem, 12vw, 2.9rem);
+  }
+
+  .subtitle {
+    margin-top: 0.45rem;
+    font-size: 0.92rem;
+  }
+
+  .countdown-wrapper {
+    margin-top: auto;
+    gap: 0.85rem;
+    padding: 0.35rem 0;
+  }
+
   .countdown-wrapper.placa-metalica {
-    padding: 1.15rem 1rem 1.3rem;
+    padding: 1.05rem 0.9rem 1.2rem;
+  }
+
+  .countdown-header {
+    font-size: 0.78rem;
+  }
+
+  .countdown-grid {
+    gap: 0.45rem;
   }
 
   .time-card {
-    min-width: 76px;
-    padding: 0.85rem 0.4rem 0.7rem;
+    min-width: 0;
+    padding: 0.85rem 0.35rem 0.7rem;
+    background: linear-gradient(180deg, rgba(255, 241, 191, 0.12) 0%, rgba(12, 6, 8, 0.68) 100%);
+    backdrop-filter: blur(12px);
+  }
+
+  .time-digit {
+    font-size: clamp(1.75rem, 7vw, 2.2rem);
+  }
+
+  .time-separator {
+    font-size: 1.6rem;
+    padding-bottom: 0.45rem;
+  }
+
+  .cta-area {
+    margin-bottom: auto;
+    gap: 0.8rem;
+  }
+
+  .cta-btn {
+    padding: 0.95rem 1.2rem;
+    font-size: 0.96rem;
+  }
+
+  .social-proof {
+    background: rgba(9, 5, 6, 0.64);
   }
 }
