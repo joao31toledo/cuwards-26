@@ -2,32 +2,297 @@
   "versao": 1,
   "categorias": [
     {
-      "id": "mais-amargo",
-      "nome": "Categoria: Mais Amargo",
-      "descricao": "Cuniler mais amargo do ano.",
+      "id": "coty-cuniler-of-the-year",
+      "nome": "COTY - Cuniler of the Year",
+      "descricao": "",
       "indicados": [
         {
-          "id": "gabriela",
-          "nome": "Cubirela",
-          "legenda": "~ vai ter legenda ? ~",
-          "foto": "img/trofeu-pumbinha.jpg"
-        },
-        {
-          "id": "kauan",
-          "nome": "Kauan Jesus",
-          "legenda": "~ vai ter legenda ? ~",
-          "foto": "img/trofeu-pumbinha.jpg"
+          "id": "joulker",
+          "nome": "Joulker",
+          "legenda": "",
+          "foto": ""
         },
         {
           "id": "leto",
-          "nome": "RED Leto",
-          "legenda": "~ vai ter legenda ? ~",
-          "foto": "img/trofeu-pumbinha.jpg"
+          "nome": "Leto",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "tolao",
+          "nome": "Tolão",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "amanda",
+          "nome": "Amanda",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "gabriela",
+          "nome": "Gabriela",
+          "legenda": "",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "id": "cuniler-mais-amargo",
+      "nome": "Cuniler mais Amargo",
+      "descricao": "",
+      "indicados": [
+        {
+          "id": "kauan",
+          "nome": "Kauan",
+          "legenda": "",
+          "foto": ""
         },
         {
           "id": "nelsa",
           "nome": "Nelsa",
-          "legenda": "(sem foto)",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "leto",
+          "nome": "Leto",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "gabriela",
+          "nome": "Gabriela",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "amanda",
+          "nome": "Amanda",
+          "legenda": "",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "id": "cuniler-mais-gentil",
+      "nome": "Cuniler mais Gentil",
+      "descricao": "",
+      "indicados": [
+        {
+          "id": "amanda",
+          "nome": "Amanda",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "pino",
+          "nome": "Pino",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "tolao",
+          "nome": "Tolão",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "nnamis",
+          "nome": "Nnamis",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "miranha",
+          "nome": "Miranha",
+          "legenda": "",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "id": "cuniler-mais-inconveniente",
+      "nome": "Cuniler mais Inconveniente",
+      "descricao": "",
+      "indicados": [
+        {
+          "id": "thai",
+          "nome": "Thai",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "katiau",
+          "nome": "Katiau",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "gabriela",
+          "nome": "Gabriela",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "kauan",
+          "nome": "Kauan",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "leto",
+          "nome": "Leto",
+          "legenda": "",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "id": "melhor-amante",
+      "nome": "Melhor Amante (Ama Demais)",
+      "descricao": "",
+      "indicados": [
+        {
+          "id": "zatinha",
+          "nome": "Zatinha",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "brenda",
+          "nome": "Brenda",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "katiau",
+          "nome": "Katiau",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "marcela",
+          "nome": "Marcela",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "tepes",
+          "nome": "Tepes",
+          "legenda": "",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "id": "melhor-solteiro",
+      "nome": "Melhor Solteiro",
+      "descricao": "",
+      "indicados": [
+        {
+          "id": "joulker",
+          "nome": "Joulker",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "ryan",
+          "nome": "Ryan",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "zatinha",
+          "nome": "Zatinha",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "kauan",
+          "nome": "Kauan",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "naldo",
+          "nome": "Naldo",
+          "legenda": "",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "id": "melhor-briga",
+      "nome": "Melhor Briga",
+      "descricao": "",
+      "indicados": [
+        {
+          "id": "laulau-e-joulker",
+          "nome": "Laulau e Joulker",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "gabriela-e-redbert",
+          "nome": "Gabriela e Redbert",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "cunil-contra-a-torcida-da-loud",
+          "nome": "Cunil contra a torcida da LOUD",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "tockers-e-seu-time-da-copa-cunil",
+          "nome": "Tockers e seu time da Copa Cunil",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "tec-e-katiau",
+          "nome": "Tec e Katiau",
+          "legenda": "",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "id": "melhor-dupla-cuniler-do-ano",
+      "nome": "Melhor Dupla Cuniler do Ano",
+      "descricao": "",
+      "indicados": [
+        {
+          "id": "miranha-e-brenda",
+          "nome": "Miranha e Brenda",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "amandas",
+          "nome": "Amandas",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "joulker-e-gabriela",
+          "nome": "Joulker e Gabriela",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "joulker-e-tec",
+          "nome": "Joulker e Tec",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "kauan-e-joulker",
+          "nome": "Kauan e Joulker",
+          "legenda": "",
           "foto": ""
         }
       ]
