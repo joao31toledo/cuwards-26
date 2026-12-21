@@ -2,32 +2,32 @@
   "versao": 1,
   "categorias": [
     {
-      "id": "teste-melhor-dummy",
-      "nome": "Categoria Teste: Melhor Dummy do Ano",
-      "descricao": "Categoria fictícia para testar o registro, a edição e a contagem de votos.",
+      "id": "mais-amargo",
+      "nome": "Categoria: Mais Amargo",
+      "descricao": "Cuniler mais amargo do ano.",
       "indicados": [
         {
-          "id": "dummy-alpha",
-          "nome": "Indicado Alpha",
-          "legenda": "Opção de teste 1",
+          "id": "gabriela",
+          "nome": "Cubirela",
+          "legenda": "~ vai ter legenda ? ~",
           "foto": "img/trofeu-pumbinha.jpg"
         },
         {
-          "id": "dummy-beta",
-          "nome": "Indicado Beta",
-          "legenda": "Opção de teste 2",
+          "id": "kauan",
+          "nome": "Kauan Jesus",
+          "legenda": "~ vai ter legenda ? ~",
           "foto": "img/trofeu-pumbinha.jpg"
         },
         {
-          "id": "dummy-gamma",
-          "nome": "Indicado Gamma",
-          "legenda": "Opção de teste 3",
+          "id": "leto",
+          "nome": "RED Leto",
+          "legenda": "~ vai ter legenda ? ~",
           "foto": "img/trofeu-pumbinha.jpg"
         },
         {
-          "id": "dummy-delta",
-          "nome": "Indicado Delta",
-          "legenda": "Opção de teste 4 (sem foto)",
+          "id": "nelsa",
+          "nome": "Nelsa",
+          "legenda": "(sem foto)",
           "foto": ""
         }
       ]
