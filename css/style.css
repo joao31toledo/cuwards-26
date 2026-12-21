@@ -1,7 +1,7 @@
 :root {
   /* Paleta principal (ajuste os tons aqui) */
   --bg-dark: #090506;
-  --bg-burgundy: #21070c;
+  --bg-burgundy: #21070c; /* não utilizada atualmente; mantida para referência */
 
   /* Tom mais escuro para o botão de login */
   --btn-red-top: #4e0b14;
@@ -32,6 +32,7 @@
 
 html, body {
   min-height: 100vh;
+  min-height: 100dvh;
   background-color: var(--bg-dark);
   background-image:
     radial-gradient(circle at 18% 42%, rgba(92, 12, 24, 0.5), transparent 48%),
@@ -49,6 +50,7 @@ html, body {
   display: flex;
   align-items: center;
   min-height: 100vh;
+  min-height: 100dvh;
   overflow: hidden;
 }
 
@@ -263,7 +265,7 @@ html, body {
   transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 
-.cta-btn:hover {
+.cta-btn:hover:not(:disabled) {
   background: linear-gradient(180deg, var(--btn-red-hover-top) 0%, var(--btn-red-hover-bottom) 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.2),
@@ -271,7 +273,7 @@ html, body {
   transform: translateY(-1px);
 }
 
-.cta-btn:active {
+.cta-btn:active:not(:disabled) {
   transform: translateY(0);
 }
 
@@ -421,10 +423,10 @@ html, body {
     -webkit-mask-image: none;
     mask-image: none;
 
-    /* Ajuste o foco vertical (center 42%) e o nível de desfoque (blur) conforme o gosto */
+    /* Ajuste o foco vertical (center 42%) e o desfoque (blur) conforme o gosto */
     object-position: center 42%;
     filter: blur(1px) brightness(0.8) saturate(0.95);
-    /* Zoom leve para esconder as bordas esfumaçadas do blur */
+    /* Zoom para enquadrar a foto e esconder as bordas do blur */
     transform: scale(1.95);
   }
 
@@ -441,11 +443,11 @@ html, body {
   }
 
   .headline {
-    font-size: clamp(4rem, 12vw, 2.75rem);
+    font-size: clamp(2.75rem, 12vw, 4rem);
   }
 
   .headline-year {
-    font-size: clamp(4rem, 12vw, 2.9rem);
+    font-size: clamp(2.9rem, 12vw, 4rem);
   }
 
   .subtitle {

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resultados • Cuwards 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/resultados.css">
+</head>
+<body>
+
+  <main class="res-shell">
+    <!-- Estado: Carregando -->
+    <section id="loading-state" class="res-state-card" aria-live="polite">
+      <div class="res-spinner" aria-hidden="true"></div>
+      <h1 class="res-state-title">Carregando apuração...</h1>
+      <p class="res-state-subtitle">Validando permissão de administrador e contando as cédulas.</p>
+    </section>
+
+    <!-- Estado: Não logado -->
+    <section id="login-state" class="res-state-card" hidden>
+      <h1 class="res-state-title">Painel de Resultados</h1>
+      <p class="res-state-subtitle">
+        Área restrita do Cuwards 2026. Entre com a conta Google administradora para calcular o placar.
+      </p>
+      <div class="res-state-actions">
+        <button id="btn-google-login" class="res-btn res-btn-primary" type="button">
+          <svg class="res-google-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58l3.76 2.91c2.2-2.03 3.66-5.02 3.66-8.73z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09L2.18 7.07C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.76-2.91c-.98.66-2.23 1.06-3.52 1.06-2.86 0-5.29-1.93-6.16-4.53L2.18 16.93C3.99 20.53 7.7 23 12 23z"/>
+          </svg>
+          <span id="btn-google-login-text">Entrar com Google</span>
+        </button>
+        <a class="res-btn res-btn-ghost" href="./index.html">Voltar para a capa</a>
+      </div>
+      <p id="login-feedback" class="res-feedback" role="alert" hidden></p>
+    </section>
+
+    <!-- Estado: Acesso negado (logado com conta não-admin) -->
+    <section id="denied-state" class="res-state-card" hidden>
+      <h1 class="res-state-title">Acesso restrito</h1>
+      <p class="res-state-subtitle">
+        A conta <strong id="denied-email"></strong> não tem permissão para ler todos os votos.
+        Se esta deveria ser a conta administradora, confira se o UID foi publicado corretamente nas regras do Firestore.
+      </p>
+      <div class="res-state-actions">
+        <button id="btn-denied-switch" class="res-btn res-btn-primary" type="button">Trocar de conta</button>
+        <a class="res-btn res-btn-ghost" href="./votar.html">Voltar para votação</a>
+      </div>
+    </section>
+
+    <!-- Estado: Erro genérico -->
+    <section id="error-state" class="res-state-card" hidden aria-live="assertive">
+      <h1 class="res-state-title">Erro ao carregar resultados</h1>
+      <p id="error-message" class="res-state-subtitle">Não foi possível ler os dados agora.</p>
+      <div class="res-state-actions">
+        <button id="btn-retry" class="res-btn res-btn-primary" type="button">Tentar novamente</button>
+        <button id="btn-error-logout" class="res-btn res-btn-ghost" type="button">Sair da conta</button>
+      </div>
+    </section>
+
+    <!-- Painel principal do administrador -->
+    <section id="dashboard-state" class="res-dashboard" hidden>
+      <header class="res-topbar">
+        <div class="res-brand-group">
+          <span class="res-brand">Cuwards 2026</span>
+          <span class="res-brand-tag">Apuração Admin</span>
+        </div>
+
+        <div class="res-topbar-actions">
+          <span id="admin-user-info" class="res-user-info"></span>
+          <button id="btn-refresh" class="res-btn res-btn-ghost res-btn-sm" type="button">Atualizar</button>
+          <button id="btn-copy-summary" class="res-btn res-btn-primary res-btn-sm" type="button">Copiar placar</button>
+          <button id="btn-logout" class="res-btn res-btn-ghost res-btn-sm" type="button">Sair</button>
+        </div>
+      </header>
+
+      <p id="toast-msg" class="res-toast" role="status" aria-live="polite" hidden></p>
+
+      <!-- Status da integridade da contagem -->
+      <div id="integrity-banner" class="res-banner" role="status">
+        <strong id="integrity-title" class="res-banner-title"></strong>
+        <span id="integrity-detail" class="res-banner-detail"></span>
+      </div>
+
+      <!-- Indicadores gerais -->
+      <section class="res-kpi-grid" aria-label="Resumo geral da votação">
+        <article class="res-kpi-card">
+          <span class="res-kpi-label">Cédulas em votos/</span>
+          <strong id="kpi-votos-reais" class="res-kpi-value">0</strong>
+        </article>
+        <article class="res-kpi-card">
+          <span class="res-kpi-label">Contador da capa</span>
+          <strong id="kpi-contador-capa" class="res-kpi-value">—</strong>
+        </article>
+        <article class="res-kpi-card">
+          <span class="res-kpi-label">Categorias no JSON</span>
+          <strong id="kpi-categorias" class="res-kpi-value">0</strong>
+        </article>
+        <article class="res-kpi-card">
+          <span class="res-kpi-label">Cédulas editadas</span>
+          <strong id="kpi-editados" class="res-kpi-value">0</strong>
+        </article>
+      </section>
+
+      <!-- Alertas de IDs órfãos/inválidos -->
+      <section id="alerts-section" class="res-alerts" hidden>
+        <h2 class="res-alerts-title">Alertas de integridade (IDs fora do JSON)</h2>
+        <ul id="alerts-list" class="res-alerts-list"></ul>
+      </section>
+
+      <!-- Placar por categoria -->
+      <section aria-labelledby="placar-heading">
+        <div class="res-section-header">
+          <h1 id="placar-heading" class="res-section-title">Placar por categoria</h1>
+          <span class="res-section-meta">Os vencedores e empates são calculados direto das cédulas salvas em votos/.</span>
+        </div>
+        <div id="results-container" class="res-results-list"></div>
+      </section>
+
+      <!-- Auditoria individual (recolhida por padrão) -->
+      <section class="res-ballots-card" aria-label="Auditoria das cédulas individuais">
+        <details class="res-ballots-details">
+          <summary class="res-ballots-summary">
+            Auditoria de cédulas registradas (<span id="ballots-count">0</span>)
+          </summary>
+          <div id="ballots-container" class="res-ballots-list"></div>
+        </details>
+      </section>
+
+      <p class="res-note">
+        Dica para a revelação ao vivo: a lista de quem votou em cada opção e a auditoria acima começam recolhidas para evitar spoiler acidental caso você compartilhe a tela.
+      </p>
+    </section>
+  </main>
+
+  <script type="module" src="js/resultados.js"></script>
+</body>
+</html>

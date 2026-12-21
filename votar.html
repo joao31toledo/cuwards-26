@@ -3,22 +3,91 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cuwards 2026</title>
+  <title>Votação • Cuwards 2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/votar.css">
 </head>
-<body class="auth-checking">
+<body>
 
-  <main class="coming-soon">
-    <img
-      class="coming-soon-trophy"
-      src="img/trofeu-pumbinha.jpg"
-      alt="Troféu dourado de javali selvagem do Cuwards 2026"
-    >
-    <p class="coming-soon-text">em breve...</p>
+  <main class="vote-shell">
+    <!-- Carregando -->
+    <section id="loading-state" class="vote-state-card" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <p class="state-title">Carregando votação...</p>
+      <p class="state-subtitle">Validando sua conta e buscando as categorias.</p>
+    </section>
+
+    <!-- Erro -->
+    <section id="error-state" class="vote-state-card" hidden aria-live="assertive">
+      <p class="state-title">Não foi possível abrir a votação</p>
+      <p class="state-subtitle" id="error-message">Tente recarregar a página em instantes.</p>
+      <div class="state-actions">
+        <button id="btn-retry" class="vote-btn vote-btn-primary" type="button">Recarregar</button>
+        <button id="btn-error-logout" class="vote-btn vote-btn-ghost" type="button">Voltar para a capa</button>
+      </div>
+    </section>
+
+    <!-- Aplicação principal -->
+    <section id="app-state" class="vote-app" hidden>
+      <header class="vote-topbar">
+        <span class="vote-brand">Cuwards 2026</span>
+        <div class="vote-account">
+          <span id="user-info" class="user-info"></span>
+          <button id="btn-logout" class="logout-btn" type="button">Sair / trocar conta</button>
+        </div>
+      </header>
+
+      <div id="ballot-status" class="ballot-status" aria-live="polite"></div>
+
+      <!-- Etapa de votação (wizard) -->
+      <section id="wizard-panel" class="vote-card">
+        <div class="progress-area">
+          <div class="progress-meta">
+            <span id="progress-text">Categoria 1 de 1</span>
+            <span id="progress-percent">0% respondido</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <header class="category-header">
+          <h1 id="category-title" class="category-title"></h1>
+          <p id="category-desc" class="category-desc" hidden></p>
+        </header>
+
+        <div id="nominees-grid" class="nominees-grid" role="group" aria-label="Indicados"></div>
+
+        <p id="feedback-msg" class="feedback-msg" role="status" aria-live="polite" hidden></p>
+
+        <footer class="wizard-actions">
+          <button id="btn-prev" class="vote-btn vote-btn-ghost" type="button" hidden>Anterior</button>
+          <button id="btn-next" class="vote-btn vote-btn-primary" type="button" hidden>Próxima</button>
+          <button id="btn-submit" class="vote-btn vote-btn-primary" type="button" hidden>Confirmar voto</button>
+        </footer>
+      </section>
+
+      <!-- Confirmação após salvar -->
+      <section id="success-state" class="vote-card success-card" hidden aria-live="polite">
+        <img
+          src="img/trofeu-pumbinha.jpg"
+          alt="Troféu dourado do Cuwards 2026"
+          class="success-trophy"
+        >
+        <h1 class="success-title" id="success-title">Voto registrado!</h1>
+        <p class="success-subtitle" id="success-subtitle"></p>
+
+        <ul id="summary-list" class="summary-list"></ul>
+
+        <div class="state-actions">
+          <button id="btn-edit-ballot" class="vote-btn vote-btn-primary" type="button">Alterar meu voto</button>
+          <button id="btn-success-logout" class="vote-btn vote-btn-ghost" type="button">Sair / trocar conta</button>
+        </div>
+      </section>
+    </section>
   </main>
 
   <script type="module" src="js/votar.js"></script>

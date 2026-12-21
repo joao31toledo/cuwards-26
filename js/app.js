@@ -123,6 +123,7 @@ btnLogin.addEventListener("click", async () => {
   btnLoginText.textContent = "Conectando...";
 
   try {
+    googleProvider.setCustomParameters({ prompt: "select_account" });
     await signInWithPopup(auth, googleProvider);
     irParaVotacao();
   } catch (error) {
