@@ -296,6 +296,396 @@
           "foto": ""
         }
       ]
+    },
+    {
+      "id": "preconceituoso-do-ano",
+      "nome": "Preconceituoso do Ano",
+      "descricao": "",
+      "indicados": [
+        {
+          "id": "laulau",
+          "nome": "Laulau",
+          "legenda": "odeia gordo",
+          "foto": ""
+        },
+        {
+          "id": "pino",
+          "nome": "Pino",
+          "legenda": "odeia pobre",
+          "foto": ""
+        },
+        {
+          "id": "joulker",
+          "nome": "Joulker",
+          "legenda": "odeia viado",
+          "foto": ""
+        },
+        {
+          "id": "gabi",
+          "nome": "Gabi",
+          "legenda": "todos os preconceitos do mundo",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "id": "momento-tec-do-ano",
+      "nome": "Momento Tec do Ano",
+      "descricao": "",
+      "indicados": [
+        {
+          "id": "cubolao-cblol",
+          "nome": "Cubolão CBLOL",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "cubolao-da-copa",
+          "nome": "Cubolão da Copa",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "cartinhas-da-copa-cunil",
+          "nome": "Cartinhas da Copa Cunil",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "giro-techampions",
+          "nome": "Giro Techampions",
+          "legenda": "",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "id": "pet-do-ano",
+      "nome": "Pet do Ano",
+      "descricao": "",
+      "indicados": [
+        {
+          "id": "meg",
+          "nome": "Meg",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "charlie",
+          "nome": "Charlie",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "luna",
+          "nome": "Luna",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "gata-do-tec",
+          "nome": "Gata do Tec",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "belinha",
+          "nome": "Belinha",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "oreo",
+          "nome": "Oreo",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "perona",
+          "nome": "Perona",
+          "legenda": "",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "id": "retorno-do-ano",
+      "nome": "Retorno do Ano",
+      "descricao": "",
+      "indicados": [
+        {
+          "id": "thai",
+          "nome": "Thai",
+          "legenda": "voltou pro cunil",
+          "foto": ""
+        },
+        {
+          "id": "pino",
+          "nome": "Pino",
+          "legenda": "voltou pro cunil",
+          "foto": ""
+        },
+        {
+          "id": "kauan",
+          "nome": "Kauan",
+          "legenda": "voltou a estudar",
+          "foto": ""
+        },
+        {
+          "id": "amanda",
+          "nome": "Amanda",
+          "legenda": "voltou a twittar",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "id": "culto-do-ano",
+      "nome": "Culto do Ano",
+      "descricao": "",
+      "indicados": [
+        {
+          "id": "pino",
+          "nome": "Pino",
+          "legenda": "se formou",
+          "foto": ""
+        },
+        {
+          "id": "cho",
+          "nome": "Cho",
+          "legenda": "entrou no mestrado",
+          "foto": ""
+        },
+        {
+          "id": "red-tockers",
+          "nome": "Red Tockers",
+          "legenda": "entrou no mestrado",
+          "foto": ""
+        },
+        {
+          "id": "tepes",
+          "nome": "Tepes",
+          "legenda": "entrou na faculdade",
+          "foto": ""
+        },
+        {
+          "id": "kauan",
+          "nome": "Kauan",
+          "legenda": "voltou pra faculdade",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "id": "melhor-jogador-de-flex-do-ano",
+      "nome": "Melhor Jogador de Flex do Ano",
+      "descricao": "",
+      "indicados": [
+        {
+          "id": "katiau",
+          "nome": "Katiau",
+          "legenda": "de Blitz",
+          "foto": ""
+        },
+        {
+          "id": "kauan",
+          "nome": "Kauan",
+          "legenda": "de Diana",
+          "foto": ""
+        },
+        {
+          "id": "marcela",
+          "nome": "Marcela",
+          "legenda": "de Sejuani",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "id": "figurinha-do-ano",
+      "nome": "Figurinha do Ano",
+      "descricao": "",
+      "indicados": [
+        {
+          "id": "pensnasdo-da-nelsa",
+          "nome": "pensnasdo da nelsa",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "ex-da-baobei",
+          "nome": "ex da baobei",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "gato-lutando-do-tec",
+          "nome": "gato lutando do tec",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "addison-era-no-carro-da-amanda",
+          "nome": "addison era no carro da amanda",
+          "legenda": "",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "id": "ainda-bem-que-acabou",
+      "nome": "Categoria \"Ainda Bem que Acabou\" do Ano",
+      "descricao": "",
+      "indicados": [
+        {
+          "id": "culivrinho",
+          "nome": "Culivrinho",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "curidometro",
+          "nome": "Curidômetro",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "anime-idle",
+          "nome": "Anime Idle",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "curpg",
+          "nome": "CURPG",
+          "legenda": "",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "id": "melhor-obra-de-audiovisual-do-ano",
+      "nome": "Melhor Obra de Audiovisual do Ano",
+      "descricao": "",
+      "indicados": [
+        {
+          "id": "reels-da-brenda",
+          "nome": "Reels da Brenda",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "stories-do-cho",
+          "nome": "Stories do Cho",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "baovlog-na-final-do-rj",
+          "nome": "Baovlog na final do RJ",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "joulker-no-paulo-vita-show",
+          "nome": "Joulker no Paulo Vita Show",
+          "legenda": "",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "id": "melhor-representante-de-minoria-do-cunil",
+      "nome": "Melhor Representante de Minoria do Cunil",
+      "descricao": "",
+      "indicados": [
+        {
+          "id": "ryan",
+          "nome": "Ryan",
+          "legenda": "viado",
+          "foto": ""
+        },
+        {
+          "id": "naldo",
+          "nome": "Naldo",
+          "legenda": "alcoólatra",
+          "foto": ""
+        },
+        {
+          "id": "xulia",
+          "nome": "Xulia",
+          "legenda": "mulher",
+          "foto": ""
+        },
+        {
+          "id": "miranha",
+          "nome": "Miranha",
+          "legenda": "santista",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "id": "melhor-fa-de-gente-duvidosa",
+      "nome": "Melhor Fã de Gente Duvidosa",
+      "descricao": "",
+      "indicados": [
+        {
+          "id": "amanda",
+          "nome": "Amanda",
+          "legenda": "Kanye West",
+          "foto": ""
+        },
+        {
+          "id": "kauas",
+          "nome": "Kauas",
+          "legenda": "Titan",
+          "foto": ""
+        },
+        {
+          "id": "miranha",
+          "nome": "Miranha",
+          "legenda": "Neymar",
+          "foto": ""
+        },
+        {
+          "id": "marcela",
+          "nome": "Marcela",
+          "legenda": "Netanyahu",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "id": "pessoa-que-deveria-voltar-a-amizade-com-o-kauan",
+      "nome": "Pessoa que deveria voltar a amizade com o Kauan",
+      "descricao": "",
+      "indicados": [
+        {
+          "id": "katiau",
+          "nome": "Katiau",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "cubirela",
+          "nome": "Cubirela",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "marcela",
+          "nome": "Marcela",
+          "legenda": "",
+          "foto": ""
+        },
+        {
+          "id": "irma-dele",
+          "nome": "Irmã dele",
+          "legenda": "",
+          "foto": ""
+        }
+      ]
     }
   ]
 }
