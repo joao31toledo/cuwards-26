@@ -1,9 +1,10 @@
 {
-  "versao": 1,
+  "versao": 2,
   "categorias": [
     {
       "id": "coty-cuniler-of-the-year",
       "nome": "COTY - Cuniler of the Year",
+      "tipo": "obrigatoria",
       "descricao": "",
       "indicados": [
         {
@@ -41,6 +42,7 @@
     {
       "id": "cuniler-mais-amargo",
       "nome": "Cuniler mais Amargo",
+      "tipo": "obrigatoria",
       "descricao": "",
       "indicados": [
         {
@@ -78,6 +80,7 @@
     {
       "id": "cuniler-mais-gentil",
       "nome": "Cuniler mais Gentil",
+      "tipo": "obrigatoria",
       "descricao": "",
       "indicados": [
         {
@@ -115,6 +118,7 @@
     {
       "id": "cuniler-mais-inconveniente",
       "nome": "Cuniler mais Inconveniente",
+      "tipo": "obrigatoria",
       "descricao": "",
       "indicados": [
         {
@@ -152,6 +156,7 @@
     {
       "id": "melhor-amante",
       "nome": "Melhor Amante (Ama Demais)",
+      "tipo": "obrigatoria",
       "descricao": "",
       "indicados": [
         {
@@ -189,6 +194,7 @@
     {
       "id": "melhor-solteiro",
       "nome": "Melhor Solteiro",
+      "tipo": "obrigatoria",
       "descricao": "",
       "indicados": [
         {
@@ -226,6 +232,7 @@
     {
       "id": "melhor-briga",
       "nome": "Melhor Briga",
+      "tipo": "obrigatoria",
       "descricao": "",
       "indicados": [
         {
@@ -263,6 +270,7 @@
     {
       "id": "melhor-dupla-cuniler-do-ano",
       "nome": "Melhor Dupla Cuniler do Ano",
+      "tipo": "obrigatoria",
       "descricao": "",
       "indicados": [
         {
@@ -300,6 +308,7 @@
     {
       "id": "preconceituoso-do-ano",
       "nome": "Preconceituoso do Ano",
+      "tipo": "secundaria",
       "descricao": "",
       "indicados": [
         {
@@ -331,6 +340,7 @@
     {
       "id": "momento-tec-do-ano",
       "nome": "Momento Tec do Ano",
+      "tipo": "secundaria",
       "descricao": "",
       "indicados": [
         {
@@ -362,6 +372,7 @@
     {
       "id": "pet-do-ano",
       "nome": "Pet do Ano",
+      "tipo": "secundaria",
       "descricao": "",
       "indicados": [
         {
@@ -411,6 +422,7 @@
     {
       "id": "retorno-do-ano",
       "nome": "Retorno do Ano",
+      "tipo": "secundaria",
       "descricao": "",
       "indicados": [
         {
@@ -442,6 +454,7 @@
     {
       "id": "culto-do-ano",
       "nome": "Culto do Ano",
+      "tipo": "secundaria",
       "descricao": "",
       "indicados": [
         {
@@ -479,6 +492,7 @@
     {
       "id": "melhor-jogador-de-flex-do-ano",
       "nome": "Melhor Jogador de Flex do Ano",
+      "tipo": "secundaria",
       "descricao": "",
       "indicados": [
         {
@@ -504,6 +518,7 @@
     {
       "id": "figurinha-do-ano",
       "nome": "Figurinha do Ano",
+      "tipo": "secundaria",
       "descricao": "",
       "indicados": [
         {
@@ -535,6 +550,7 @@
     {
       "id": "ainda-bem-que-acabou",
       "nome": "Categoria \"Ainda Bem que Acabou\" do Ano",
+      "tipo": "secundaria",
       "descricao": "",
       "indicados": [
         {
@@ -566,6 +582,7 @@
     {
       "id": "melhor-obra-de-audiovisual-do-ano",
       "nome": "Melhor Obra de Audiovisual do Ano",
+      "tipo": "secundaria",
       "descricao": "",
       "indicados": [
         {
@@ -597,6 +614,7 @@
     {
       "id": "melhor-representante-de-minoria-do-cunil",
       "nome": "Melhor Representante de Minoria do Cunil",
+      "tipo": "secundaria",
       "descricao": "",
       "indicados": [
         {
@@ -628,6 +646,7 @@
     {
       "id": "melhor-fa-de-gente-duvidosa",
       "nome": "Melhor Fã de Gente Duvidosa",
+      "tipo": "secundaria",
       "descricao": "",
       "indicados": [
         {
@@ -659,6 +678,7 @@
     {
       "id": "pessoa-que-deveria-voltar-a-amizade-com-o-kauan",
       "nome": "Pessoa que deveria voltar a amizade com o Kauan",
+      "tipo": "secundaria",
       "descricao": "",
       "indicados": [
         {

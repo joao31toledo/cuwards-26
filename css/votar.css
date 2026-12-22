@@ -162,13 +162,42 @@
 }
 
 /* =========================
-   Progresso e Categoria
+   Progresso, Fase e Auto-save
    ========================= */
 .progress-area {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  margin-bottom: 1.4rem;
+  gap: 0.55rem;
+  margin-bottom: 1.25rem;
+}
+
+.phase-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.phase-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.78rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.phase-badge.is-primary {
+  border: 1px solid rgba(216, 178, 82, 0.48);
+  background: rgba(216, 178, 82, 0.14);
+  color: var(--gold-bright);
+}
+
+.phase-badge.is-secondary {
+  border: 1px solid rgba(185, 171, 162, 0.45);
+  background: rgba(255, 255, 255, 0.07);
+  color: #f0e6de;
 }
 
 .progress-meta {
@@ -193,6 +222,61 @@
   border-radius: 999px;
   background: linear-gradient(90deg, var(--gold-dark) 0%, var(--gold-main) 60%, var(--gold-bright) 100%);
   transition: width 0.25s ease;
+}
+
+.progress-fill.is-secondary {
+  background: linear-gradient(90deg, #9f8a6e 0%, #d8b252 65%, #fff1bf 100%);
+}
+
+.autosave-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+  padding: 0.6rem 0.95rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-muted);
+}
+
+.autosave-bar.is-saving {
+  border-color: rgba(216, 178, 82, 0.42);
+  background: rgba(216, 178, 82, 0.1);
+  color: var(--gold-bright);
+}
+
+.autosave-bar.is-saved {
+  border-color: rgba(124, 198, 134, 0.4);
+  background: rgba(52, 168, 83, 0.12);
+  color: #d9f5df;
+}
+
+.autosave-bar.is-error {
+  border-color: rgba(234, 67, 53, 0.5);
+  background: rgba(146, 21, 39, 0.3);
+  color: #ffe3e0;
+}
+
+.autosave-retry-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 227, 224, 0.55);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 0.28rem 0.78rem;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.autosave-retry-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .category-header {
@@ -255,7 +339,8 @@
 
 .nominee-card:focus-visible,
 .vote-btn:focus-visible,
-.logout-btn:focus-visible {
+.logout-btn:focus-visible,
+.text-link-btn:focus-visible {
   outline: 2px solid var(--gold-bright);
   outline-offset: 3px;
 }
@@ -374,6 +459,45 @@
   gap: 0.85rem;
 }
 
+.wizard-secondary-links {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem 1.5rem;
+}
+
+.text-link-btn {
+  background: none;
+  border: none;
+  padding: 0.35rem 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+
+.text-link-btn:hover:not(:disabled) {
+  color: var(--text-main);
+}
+
+.text-link-btn.text-link-gold {
+  color: var(--gold-bright);
+}
+
+.text-link-btn.text-link-gold:hover:not(:disabled) {
+  color: #ffffff;
+}
+
+.text-link-btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
 .vote-btn {
   flex: 1;
   min-height: 52px;
@@ -416,8 +540,9 @@
 }
 
 /* =========================
-   Tela de confirmação
+   Checkpoint (após obrigatórias) & Resumo final
    ========================= */
+.checkpoint-card,
 .success-card {
   max-width: 720px;
   margin: 0 auto;
@@ -427,6 +552,32 @@
   text-align: center;
   gap: 1.15rem;
   padding: 2.5rem 1.75rem;
+}
+
+.checkpoint-pill {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 178, 82, 0.35);
+  background: rgba(216, 178, 82, 0.1);
+  color: var(--gold-bright);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.checkpoint-actions,
+.summary-actions {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+}
+
+.checkpoint-actions .vote-btn,
+.summary-actions > .vote-btn {
+  width: 100%;
 }
 
 .success-trophy {
@@ -449,17 +600,68 @@
   color: var(--text-muted);
   font-size: 1rem;
   line-height: 1.5;
-  max-width: 500px;
+  max-width: 540px;
+}
+
+.summary-warning {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(234, 67, 53, 0.5);
+  background: rgba(146, 21, 39, 0.3);
+  color: #ffe3e0;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.summary-group {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.35rem;
+}
+
+.summary-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0 0.15rem;
+}
+
+.summary-group-title {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  text-align: left;
+}
+
+.summary-group-count {
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 178, 82, 0.32);
+  background: rgba(216, 178, 82, 0.08);
+  color: var(--gold-bright);
+  white-space: nowrap;
 }
 
 .summary-list {
   list-style: none;
   width: 100%;
-  max-width: 540px;
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
-  margin-top: 0.35rem;
+  gap: 0.6rem;
 }
 
 .summary-item {
@@ -467,7 +669,7 @@
   flex-direction: column;
   gap: 0.25rem;
   text-align: left;
-  padding: 0.95rem 1.15rem;
+  padding: 0.9rem 1.1rem;
   border-radius: 12px;
   border: 1px solid rgba(216, 178, 82, 0.3);
   background: rgba(9, 5, 6, 0.58);
@@ -484,6 +686,13 @@
   font-size: 1.05rem;
   font-weight: 600;
   color: var(--gold-bright);
+}
+
+.summary-choice.is-blank {
+  font-size: 0.94rem;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--text-muted);
 }
 
 /* =========================

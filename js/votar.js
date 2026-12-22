@@ -17,10 +17,15 @@ const elApp = document.getElementById("app-state");
 const elUserInfo = document.getElementById("user-info");
 const elBallotStatus = document.getElementById("ballot-status");
 
+// Wizard
 const elWizard = document.getElementById("wizard-panel");
+const elPhaseBadge = document.getElementById("phase-badge");
 const elProgressText = document.getElementById("progress-text");
 const elProgressPercent = document.getElementById("progress-percent");
 const elProgressFill = document.getElementById("progress-fill");
+const elAutosaveBar = document.getElementById("autosave-bar");
+const elAutosaveText = document.getElementById("autosave-text");
+const btnRetryAutosave = document.getElementById("btn-retry-autosave");
 const elCategoryTitle = document.getElementById("category-title");
 const elCategoryDesc = document.getElementById("category-desc");
 const elNomineesGrid = document.getElementById("nominees-grid");
@@ -29,13 +34,36 @@ const elFeedback = document.getElementById("feedback-msg");
 const btnPrev = document.getElementById("btn-prev");
 const btnNext = document.getElementById("btn-next");
 const btnSubmit = document.getElementById("btn-submit");
+const elWizardSecondaryLinks = document.getElementById("wizard-secondary-links");
+const btnClearAnswer = document.getElementById("btn-clear-answer");
+const btnFinishEarly = document.getElementById("btn-finish-early");
 
+// Tela intermediária (checkpoint pós-principais)
+const elCheckpoint = document.getElementById("checkpoint-state");
+const elCheckpointTitle = document.getElementById("checkpoint-title");
+const elCheckpointSubtitle = document.getElementById("checkpoint-subtitle");
+const elCheckpointStats = document.getElementById("checkpoint-stats");
+const btnGoSecondary = document.getElementById("btn-go-secondary");
+const btnCheckpointSummary = document.getElementById("btn-checkpoint-summary");
+const btnEditPrimary = document.getElementById("btn-edit-primary");
+
+// Resumo final
 const elSuccess = document.getElementById("success-state");
 const elSuccessTitle = document.getElementById("success-title");
 const elSuccessSubtitle = document.getElementById("success-subtitle");
-const elSummaryList = document.getElementById("summary-list");
-const btnEditBallot = document.getElementById("btn-edit-ballot");
+const elSummaryAutosaveWarning = document.getElementById("summary-autosave-warning");
+const elSummaryAutosaveWarningText = document.getElementById("summary-autosave-warning-text");
+const btnSummaryRetrySave = document.getElementById("btn-summary-retry-save");
+const elSummaryPrimaryCount = document.getElementById("summary-primary-count");
+const elSummaryPrimaryList = document.getElementById("summary-primary-list");
+const elSummarySecondarySection = document.getElementById("summary-secondary-section");
+const elSummarySecondaryCount = document.getElementById("summary-secondary-count");
+const elSummarySecondaryList = document.getElementById("summary-secondary-list");
+const btnSummaryMissingSecondary = document.getElementById("btn-summary-missing-secondary");
+const btnEditBallotPrimary = document.getElementById("btn-edit-ballot-primary");
+const btnEditBallotSecondary = document.getElementById("btn-edit-ballot-secondary");
 
+// Botões globais
 const btnRetry = document.getElementById("btn-retry");
 const btnErrorLogout = document.getElementById("btn-error-logout");
 const btnLogout = document.getElementById("btn-logout");
@@ -43,14 +71,23 @@ const btnSuccessLogout = document.getElementById("btn-success-logout");
 
 // Estado local
 let usuarioAtual = null;
-let categorias = [];
+let todasCategorias = [];
+let categoriasObrigatorias = [];
+let categoriasSecundarias = [];
 let respostas = {};
+let faseAtual = "obrigatorias"; // "obrigatorias" | "secundarias"
 let indiceAtual = 0;
 let jaVotou = false;
 let ultimaAtualizacao = null;
 let redirecionando = false;
 let inicializado = false;
 let authRespondido = false;
+
+// Estado de salvamento automático (fase secundária)
+let filaSalvamento = Promise.resolve();
+let salvamentosPendentes = 0;
+let ultimoHorarioSalvo = "";
+const errosPorCategoria = new Map(); // catId -> { indicadoId, error }
 
 const authTimeout = setTimeout(() => {
   if (!authRespondido) {
@@ -70,6 +107,12 @@ function mostrarTela(tela) {
   elApp.hidden = tela !== "app";
 }
 
+function mostrarPainel(painel) {
+  elWizard.hidden = painel !== "wizard";
+  elCheckpoint.hidden = painel !== "checkpoint";
+  elSuccess.hidden = painel !== "success";
+}
+
 function mostrarErro(mensagem) {
   elErrorMsg.textContent = mensagem;
   mostrarTela("error");
@@ -85,6 +128,10 @@ function exibirFeedback(mensagem) {
   elFeedback.hidden = false;
 }
 
+function obterListaFase() {
+  return faseAtual === "secundarias" ? categoriasSecundarias : categoriasObrigatorias;
+}
+
 function formatarData(valor) {
   if (!valor) return "";
   const data = typeof valor.toDate === "function" ? valor.toDate() : valor;
@@ -98,17 +145,100 @@ function formatarData(valor) {
   });
 }
 
+function formatarHora(data) {
+  return data.toLocaleTimeString("pt-BR", {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit"
+  });
+}
+
+function contarRespondidas(lista) {
+  return lista.filter((cat) => Boolean(respostas[cat.id])).length;
+}
+
 function atualizarStatusCedula() {
   if (jaVotou) {
     elBallotStatus.classList.add("is-edit");
     const quando = formatarData(ultimaAtualizacao);
-    elBallotStatus.textContent = quando
-      ? `Você já votou (última atualização em ${quando}). Se quiser, pode alterar sua escolha abaixo.`
-      : "Você já votou. Se quiser, pode alterar sua escolha abaixo.";
+    const obrigResp = contarRespondidas(categoriasObrigatorias);
+    const obrigTotal = categoriasObrigatorias.length;
+    const base = quando
+      ? `Seu voto principal está registrado (última atualização em ${quando}).`
+      : "Seu voto principal está registrado.";
+
+    if (obrigResp < obrigTotal) {
+      elBallotStatus.classList.remove("is-edit");
+      const faltam = obrigTotal - obrigResp;
+      elBallotStatus.textContent = `Falta responder ${faltam} categoria(s) principal(is) para atualizar seu voto.`;
+    } else if (categoriasSecundarias.length > 0) {
+      const secResp = contarRespondidas(categoriasSecundarias);
+      elBallotStatus.textContent = `${base} Secundárias respondidas: ${secResp} de ${categoriasSecundarias.length}.`;
+    } else {
+      elBallotStatus.textContent = `${base} Se quiser, você pode revisar ou alterar suas escolhas.`;
+    }
   } else {
     elBallotStatus.classList.remove("is-edit");
-    elBallotStatus.textContent = "Escolha sua opção abaixo e confirme para registrar seu voto.";
+    if (categoriasSecundarias.length > 0) {
+      elBallotStatus.textContent =
+        `Responda as ${categoriasObrigatorias.length} categorias principais para registrar seu voto. Depois você poderá votar nas ${categoriasSecundarias.length} categorias secundárias opcionais.`;
+    } else {
+      elBallotStatus.textContent = "Escolha suas opções nas categorias abaixo e confirme para registrar seu voto.";
+    }
   }
+}
+
+function atualizarBarraAutosave() {
+  if (faseAtual !== "secundarias") {
+    elAutosaveBar.hidden = true;
+    return;
+  }
+
+  elAutosaveBar.hidden = false;
+  elAutosaveBar.classList.remove("is-idle", "is-saving", "is-saved", "is-error");
+
+  if (salvamentosPendentes > 0) {
+    elAutosaveBar.classList.add("is-saving");
+    elAutosaveText.textContent = "Salvando automaticamente...";
+    btnRetryAutosave.hidden = true;
+    return;
+  }
+
+  if (errosPorCategoria.size > 0) {
+    const primeiroErro = errosPorCategoria.values().next().value;
+    const codigo = primeiroErro && primeiroErro.error && primeiroErro.error.code
+      ? ` [${primeiroErro.error.code}]`
+      : "";
+    elAutosaveBar.classList.add("is-error");
+    elAutosaveText.textContent =
+      `Não foi possível salvar ${errosPorCategoria.size} alteração(ões)${codigo}. Verifique sua conexão.`;
+    btnRetryAutosave.hidden = false;
+    return;
+  }
+
+  btnRetryAutosave.hidden = true;
+  if (ultimoHorarioSalvo) {
+    elAutosaveBar.classList.add("is-saved");
+    elAutosaveText.textContent = `Salvo automaticamente às ${ultimoHorarioSalvo}.`;
+  } else {
+    elAutosaveBar.classList.add("is-idle");
+    elAutosaveText.textContent = "Cada escolha é salva automaticamente. Você pode pular qualquer categoria secundária.";
+  }
+}
+
+function atualizarAvisoResumo() {
+  if (errosPorCategoria.size === 0) {
+    elSummaryAutosaveWarning.hidden = true;
+    return;
+  }
+
+  const primeiroErro = errosPorCategoria.values().next().value;
+  const codigo = primeiroErro && primeiroErro.error && primeiroErro.error.code
+    ? ` [${primeiroErro.error.code}]`
+    : "";
+  elSummaryAutosaveWarning.hidden = false;
+  elSummaryAutosaveWarningText.textContent =
+    `Atenção: ${errosPorCategoria.size} alteração(ões) nas categorias secundárias ainda não foram salvas${codigo}.`;
 }
 
 function obterIniciais(nome) {
@@ -126,21 +256,38 @@ function criarFallbackMidia(nome) {
 }
 
 function atualizarProgresso() {
-  const total = categorias.length;
-  const respondidas = categorias.filter((cat) => Boolean(respostas[cat.id])).length;
+  const lista = obterListaFase();
+  const total = lista.length;
+  const respondidas = contarRespondidas(lista);
   const pct = total > 0 ? Math.round((respondidas / total) * 100) : 0;
 
-  elProgressText.textContent = `Categoria ${indiceAtual + 1} de ${total}`;
-  elProgressPercent.textContent = `${pct}% respondido`;
+  if (faseAtual === "secundarias") {
+    elPhaseBadge.textContent = "Categorias Secundárias (opcionais)";
+    elPhaseBadge.classList.remove("is-primary");
+    elPhaseBadge.classList.add("is-secondary");
+    elProgressText.textContent = `Secundária ${indiceAtual + 1} de ${total}`;
+    elProgressPercent.textContent = `${respondidas} de ${total} respondidas`;
+    elProgressFill.classList.add("is-secondary");
+  } else {
+    elPhaseBadge.textContent = "Categorias Principais (obrigatórias)";
+    elPhaseBadge.classList.remove("is-secondary");
+    elPhaseBadge.classList.add("is-primary");
+    elProgressText.textContent = `Categoria ${indiceAtual + 1} de ${total}`;
+    elProgressPercent.textContent = `${pct}% respondido`;
+    elProgressFill.classList.remove("is-secondary");
+  }
+
   elProgressFill.style.width = `${pct}%`;
 }
 
 function renderizarCategoria() {
-  const categoria = categorias[indiceAtual];
+  const lista = obterListaFase();
+  const categoria = lista[indiceAtual];
   if (!categoria) return;
 
   exibirFeedback("");
   atualizarProgresso();
+  atualizarBarraAutosave();
 
   elCategoryTitle.textContent = categoria.nome;
   if (categoria.descricao) {
@@ -205,6 +352,9 @@ function renderizarCategoria() {
 
     btn.addEventListener("click", () => {
       respostas[categoria.id] = indicado.id;
+      if (faseAtual === "secundarias") {
+        enfileirarSalvamentoSecundaria(categoria.id, indicado.id);
+      }
       renderizarCategoria();
     });
 
@@ -212,23 +362,159 @@ function renderizarCategoria() {
   });
 
   const ehPrimeira = indiceAtual === 0;
-  const ehUltima = indiceAtual === categorias.length - 1;
+  const ehUltima = indiceAtual === lista.length - 1;
+  const temResposta = Boolean(respostas[categoria.id]);
 
-  btnPrev.hidden = ehPrimeira;
-  btnNext.hidden = ehUltima;
-  btnSubmit.hidden = !ehUltima;
-  btnSubmit.textContent = jaVotou ? "Salvar alteração" : "Confirmar voto";
+  if (faseAtual === "obrigatorias") {
+    btnPrev.hidden = ehPrimeira;
+    btnPrev.textContent = "Anterior";
+    btnNext.hidden = ehUltima;
+    btnNext.textContent = "Próxima";
+    btnNext.classList.remove("vote-btn-ghost");
+    btnNext.classList.add("vote-btn-primary");
+    btnSubmit.hidden = !ehUltima;
+    btnSubmit.textContent = jaVotou ? "Salvar alterações principais" : "Confirmar votos principais";
+
+    elWizardSecondaryLinks.hidden = true;
+    btnClearAnswer.hidden = true;
+    btnFinishEarly.hidden = true;
+  } else {
+    btnPrev.hidden = false;
+    btnPrev.textContent = ehPrimeira ? "Voltar" : "Anterior";
+
+    btnNext.hidden = ehUltima;
+    if (temResposta) {
+      btnNext.textContent = "Próxima";
+      btnNext.classList.remove("vote-btn-ghost");
+      btnNext.classList.add("vote-btn-primary");
+    } else {
+      btnNext.textContent = "Pular";
+      btnNext.classList.remove("vote-btn-primary");
+      btnNext.classList.add("vote-btn-ghost");
+    }
+
+    btnSubmit.hidden = !ehUltima;
+    btnSubmit.textContent = temResposta ? "Ver resumo final" : "Pular e ver resumo";
+
+    btnClearAnswer.hidden = !temResposta;
+    btnFinishEarly.hidden = ehUltima;
+    elWizardSecondaryLinks.hidden = btnClearAnswer.hidden && btnFinishEarly.hidden;
+  }
 }
 
-function mostrarConfirmacao(foiPrimeiroVoto, respostasSalvas) {
-  elSuccessTitle.textContent = foiPrimeiroVoto ? "Voto registrado!" : "Voto atualizado!";
-  elSuccessSubtitle.textContent = foiPrimeiroVoto
-    ? "Seu voto foi gravado e o contador da capa recebeu +1."
-    : "Sua alteração foi salva. Como você já tinha votado, o contador da capa não foi duplicado.";
+function enfileirarSalvamentoSecundaria(catId, indicadoId) {
+  if (!jaVotou || !usuarioAtual) return;
 
-  elSummaryList.replaceChildren();
-  categorias.forEach((cat) => {
-    const idEscolhido = respostasSalvas[cat.id];
+  salvamentosPendentes += 1;
+  atualizarBarraAutosave();
+
+  const votoRef = doc(db, "votos", usuarioAtual.uid);
+  const nomeUsuario = usuarioAtual.displayName || "";
+  const emailUsuario = usuarioAtual.email || "";
+
+  filaSalvamento = filaSalvamento
+    .then(async () => {
+      await runTransaction(db, async (transaction) => {
+        const votoSnap = await transaction.get(votoRef);
+        if (!votoSnap.exists()) {
+          throw new Error("Voto principal não encontrado. Conclua as categorias obrigatórias primeiro.");
+        }
+
+        const dadosAntigos = votoSnap.data() || {};
+        const respostasMescladas = { ...(dadosAntigos.respostas || {}) };
+
+        if (indicadoId === null) {
+          delete respostasMescladas[catId];
+        } else {
+          respostasMescladas[catId] = indicadoId;
+        }
+
+        transaction.update(votoRef, {
+          nome: nomeUsuario,
+          email: emailUsuario,
+          respostas: respostasMescladas,
+          atualizadoEm: serverTimestamp()
+        });
+      });
+
+      errosPorCategoria.delete(catId);
+      ultimaAtualizacao = new Date();
+      ultimoHorarioSalvo = formatarHora(ultimaAtualizacao);
+      atualizarStatusCedula();
+    })
+    .catch((error) => {
+      console.error(`Erro no salvamento automático (${catId}):`, error.code, error.message, error);
+      errosPorCategoria.set(catId, { indicadoId, error });
+    })
+    .finally(() => {
+      salvamentosPendentes = Math.max(0, salvamentosPendentes - 1);
+      atualizarBarraAutosave();
+      if (!elSuccess.hidden) {
+        atualizarAvisoResumo();
+      }
+    });
+}
+
+function reenviarErrosAutosave() {
+  if (errosPorCategoria.size === 0) return;
+  const pendentes = Array.from(errosPorCategoria.entries());
+  pendentes.forEach(([catId, info]) => {
+    enfileirarSalvamentoSecundaria(catId, info.indicadoId);
+  });
+}
+
+function mostrarCheckpoint(modo) {
+  // modo: "primeiro" | "atualizado" | "retorno"
+  atualizarStatusCedula();
+
+  const totalSec = categoriasSecundarias.length;
+  const respSec = contarRespondidas(categoriasSecundarias);
+  const faltamSec = totalSec - respSec;
+  const totalObrig = categoriasObrigatorias.length;
+
+  if (modo === "primeiro") {
+    elCheckpointTitle.textContent = "Votos principais registrados!";
+    elCheckpointSubtitle.textContent =
+      `Você concluiu as ${totalObrig} categorias obrigatórias e seu voto já entrou na contagem. ` +
+      `Ainda existem ${totalSec} categorias secundárias opcionais para votar — você pode pular qualquer uma e cada escolha é salva automaticamente.`;
+  } else if (modo === "atualizado") {
+    elCheckpointTitle.textContent = "Votos principais atualizados!";
+    elCheckpointSubtitle.textContent =
+      faltamSec > 0
+        ? `Suas alterações nas ${totalObrig} categorias principais foram salvas sem duplicar o contador. ` +
+          `Ainda faltam ${faltamSec} de ${totalSec} categorias secundárias opcionais (salvas automaticamente ao clicar).`
+        : `Suas alterações nas ${totalObrig} categorias principais foram salvas sem duplicar o contador. ` +
+          `Você também já respondeu todas as ${totalSec} categorias secundárias.`;
+  } else {
+    elCheckpointTitle.textContent = "Você já concluiu as principais!";
+    elCheckpointSubtitle.textContent =
+      faltamSec > 0
+        ? `As ${totalObrig} categorias obrigatórias já estão salvas. ` +
+          `Existem ${totalSec} categorias secundárias opcionais (${respSec} já respondida(s), faltam ${faltamSec}) com salvamento automático.`
+        : `Você já respondeu todas as ${totalObrig} categorias principais e todas as ${totalSec} secundárias! ` +
+          `Você pode revisar ou alterar suas escolhas quando quiser.`;
+  }
+
+  elCheckpointStats.textContent =
+    `Principais: ${contarRespondidas(categoriasObrigatorias)}/${totalObrig} • ` +
+    `Secundárias: ${respSec}/${totalSec}`;
+
+  if (respSec === 0) {
+    btnGoSecondary.textContent = "Responder categorias secundárias";
+  } else if (faltamSec > 0) {
+    btnGoSecondary.textContent = `Continuar secundárias (${faltamSec} restante${faltamSec === 1 ? "" : "s"})`;
+  } else {
+    btnGoSecondary.textContent = "Revisar categorias secundárias";
+  }
+
+  btnGoSecondary.hidden = totalSec === 0;
+  mostrarPainel("checkpoint");
+}
+
+function preencherListaResumo(listaCategorias, ulEl) {
+  ulEl.replaceChildren();
+  listaCategorias.forEach((cat) => {
+    const idEscolhido = respostas[cat.id];
     const indicado = cat.indicados.find((i) => i.id === idEscolhido);
 
     const li = document.createElement("li");
@@ -240,15 +526,98 @@ function mostrarConfirmacao(foiPrimeiroVoto, respostasSalvas) {
 
     const spanChoice = document.createElement("span");
     spanChoice.className = "summary-choice";
-    spanChoice.textContent = indicado ? indicado.nome : "(não respondida)";
+    if (indicado) {
+      spanChoice.textContent = indicado.nome;
+    } else {
+      spanChoice.textContent = "Não respondida (pulada)";
+      spanChoice.classList.add("is-blank");
+    }
 
     li.appendChild(spanCat);
     li.appendChild(spanChoice);
-    elSummaryList.appendChild(li);
+    ulEl.appendChild(li);
   });
+}
 
-  elWizard.hidden = true;
-  elSuccess.hidden = false;
+async function irParaResumo(foiPrimeiroVotoSemSecundarias = false) {
+  if (salvamentosPendentes > 0) {
+    btnSubmit.disabled = true;
+    btnFinishEarly.disabled = true;
+    const textoOriginal = btnSubmit.textContent;
+    btnSubmit.textContent = "Salvando...";
+    await filaSalvamento;
+    btnSubmit.textContent = textoOriginal;
+    btnSubmit.disabled = false;
+    btnFinishEarly.disabled = false;
+  }
+
+  const obrigResp = contarRespondidas(categoriasObrigatorias);
+  const obrigTotal = categoriasObrigatorias.length;
+  const secResp = contarRespondidas(categoriasSecundarias);
+  const secTotal = categoriasSecundarias.length;
+  const faltamSec = secTotal - secResp;
+
+  if (foiPrimeiroVotoSemSecundarias) {
+    elSuccessTitle.textContent = "Voto registrado!";
+    elSuccessSubtitle.textContent = "Seu voto foi gravado e o contador da capa recebeu +1.";
+  } else if (secTotal > 0 && faltamSec > 0) {
+    elSuccessTitle.textContent = "Resumo do seu voto";
+    elSuccessSubtitle.textContent =
+      `Suas categorias principais estão garantidas! Você respondeu ${secResp} de ${secTotal} categorias secundárias ` +
+      `e pode voltar a qualquer momento antes do encerramento para completar ou alterar.`;
+  } else {
+    elSuccessTitle.textContent = "Voto completo!";
+    elSuccessSubtitle.textContent =
+      "Todas as suas escolhas estão salvas. Você pode voltar e alterar qualquer resposta antes do encerramento.";
+  }
+
+  elSummaryPrimaryCount.textContent = `${obrigResp}/${obrigTotal}`;
+  preencherListaResumo(categoriasObrigatorias, elSummaryPrimaryList);
+
+  if (secTotal > 0) {
+    elSummarySecondarySection.hidden = false;
+    elSummarySecondaryCount.textContent = `${secResp}/${secTotal}`;
+    preencherListaResumo(categoriasSecundarias, elSummarySecondaryList);
+    btnEditBallotSecondary.hidden = false;
+
+    if (faltamSec > 0) {
+      btnSummaryMissingSecondary.hidden = false;
+      btnSummaryMissingSecondary.textContent = `Responder ${faltamSec} secundária(s) restante(s)`;
+    } else {
+      btnSummaryMissingSecondary.hidden = true;
+    }
+  } else {
+    elSummarySecondarySection.hidden = true;
+    btnEditBallotSecondary.hidden = true;
+    btnSummaryMissingSecondary.hidden = true;
+  }
+
+  atualizarAvisoResumo();
+  atualizarStatusCedula();
+  mostrarPainel("success");
+}
+
+function abrirFasePrincipais(indice = 0) {
+  faseAtual = "obrigatorias";
+  indiceAtual = Math.max(0, Math.min(indice, categoriasObrigatorias.length - 1));
+  renderizarCategoria();
+  mostrarPainel("wizard");
+}
+
+function abrirFaseSecundarias(irParaPrimeiraEmBranco = true) {
+  if (categoriasSecundarias.length === 0) {
+    irParaResumo();
+    return;
+  }
+  faseAtual = "secundarias";
+  if (irParaPrimeiraEmBranco) {
+    const primeiraVazia = categoriasSecundarias.findIndex((cat) => !respostas[cat.id]);
+    indiceAtual = primeiraVazia !== -1 ? primeiraVazia : 0;
+  } else {
+    indiceAtual = 0;
+  }
+  renderizarCategoria();
+  mostrarPainel("wizard");
 }
 
 async function carregarCategorias() {
@@ -274,7 +643,14 @@ async function iniciarVotacao(user) {
       getDoc(doc(db, "votos", user.uid))
     ]);
 
-    categorias = listaCategorias;
+    todasCategorias = listaCategorias;
+    categoriasObrigatorias = todasCategorias.filter((cat) => cat.tipo !== "secundaria");
+    categoriasSecundarias = todasCategorias.filter((cat) => cat.tipo === "secundaria");
+
+    if (categoriasObrigatorias.length === 0) {
+      throw new Error("O arquivo data/categorias.json não possui categorias obrigatórias válidas.");
+    }
+
     respostas = {};
 
     if (votoSnap.exists()) {
@@ -284,7 +660,7 @@ async function iniciarVotacao(user) {
       const salvas = dadosVoto.respostas || {};
 
       // Pré-preenche apenas escolhas que ainda existem no JSON atual
-      categorias.forEach((cat) => {
+      todasCategorias.forEach((cat) => {
         const salvo = salvas[cat.id];
         if (salvo && cat.indicados.some((i) => i.id === salvo)) {
           respostas[cat.id] = salvo;
@@ -296,11 +672,19 @@ async function iniciarVotacao(user) {
     }
 
     atualizarStatusCedula();
-    indiceAtual = 0;
-    renderizarCategoria();
-    elWizard.hidden = false;
-    elSuccess.hidden = true;
     mostrarTela("app");
+
+    // Se já respondeu todas as obrigatórias, abre direto no checkpoint de boas-vindas
+    const primeiraObrigatoriaVazia = categoriasObrigatorias.findIndex((cat) => !respostas[cat.id]);
+    if (jaVotou && primeiraObrigatoriaVazia === -1) {
+      if (categoriasSecundarias.length > 0) {
+        mostrarCheckpoint("retorno");
+      } else {
+        irParaResumo();
+      }
+    } else {
+      abrirFasePrincipais(primeiraObrigatoriaVazia !== -1 ? primeiraObrigatoriaVazia : 0);
+    }
   } catch (error) {
     console.error("Erro ao iniciar votação:", error);
     const detalhe = error.code ? ` (${error.code})` : "";
@@ -308,12 +692,12 @@ async function iniciarVotacao(user) {
   }
 }
 
-async function salvarVoto() {
-  const primeiroSemResposta = categorias.findIndex((cat) => !respostas[cat.id]);
+async function salvarPrincipais() {
+  const primeiroSemResposta = categoriasObrigatorias.findIndex((cat) => !respostas[cat.id]);
   if (primeiroSemResposta !== -1) {
     indiceAtual = primeiroSemResposta;
     renderizarCategoria();
-    exibirFeedback("Selecione uma opção antes de confirmar seu voto.");
+    exibirFeedback("Selecione uma opção em todas as categorias principais antes de confirmar.");
     return;
   }
 
@@ -322,13 +706,18 @@ async function salvarVoto() {
   btnSubmit.textContent = "Salvando...";
   exibirFeedback("");
 
+  // Aguarda qualquer salvamento automático anterior antes da transação
+  if (salvamentosPendentes > 0) {
+    await filaSalvamento;
+  }
+
   const votoRef = doc(db, "votos", usuarioAtual.uid);
   const statsRef = doc(db, "meta", "estatisticas");
   const nomeUsuario = usuarioAtual.displayName || "";
   const emailUsuario = usuarioAtual.email || "";
 
   try {
-    const resultado = await runTransaction(db, async (transaction) => {
+    const foiPrimeiroVoto = await runTransaction(db, async (transaction) => {
       const votoSnap = await transaction.get(votoRef);
 
       if (!votoSnap.exists()) {
@@ -342,11 +731,15 @@ async function salvarVoto() {
           throw new Error("Campo totalVotantes precisa ser um número inteiro (int64).");
         }
 
-        const respostasNovas = { ...respostas };
+        const respostasPrincipais = {};
+        categoriasObrigatorias.forEach((cat) => {
+          respostasPrincipais[cat.id] = respostas[cat.id];
+        });
+
         transaction.set(votoRef, {
           nome: nomeUsuario,
           email: emailUsuario,
-          respostas: respostasNovas,
+          respostas: respostasPrincipais,
           criadoEm: serverTimestamp(),
           atualizadoEm: serverTimestamp()
         });
@@ -354,11 +747,15 @@ async function salvarVoto() {
           totalVotantes: increment(1)
         });
 
-        return { foiPrimeiroVoto: true, respostasSalvas: respostasNovas };
+        return true;
       }
 
+      // Edição: preserva todas as respostas secundárias (ou antigas) já salvas no servidor
       const dadosAntigos = votoSnap.data() || {};
-      const respostasMescladas = { ...(dadosAntigos.respostas || {}), ...respostas };
+      const respostasMescladas = { ...(dadosAntigos.respostas || {}) };
+      categoriasObrigatorias.forEach((cat) => {
+        respostasMescladas[cat.id] = respostas[cat.id];
+      });
 
       transaction.update(votoRef, {
         nome: nomeUsuario,
@@ -367,18 +764,23 @@ async function salvarVoto() {
         atualizadoEm: serverTimestamp()
       });
 
-      return { foiPrimeiroVoto: false, respostasSalvas: respostasMescladas };
+      return false;
     });
 
     jaVotou = true;
     ultimaAtualizacao = new Date();
     atualizarStatusCedula();
-    mostrarConfirmacao(resultado.foiPrimeiroVoto, resultado.respostasSalvas);
+
+    if (categoriasSecundarias.length > 0) {
+      mostrarCheckpoint(foiPrimeiroVoto ? "primeiro" : "atualizado");
+    } else {
+      irParaResumo(foiPrimeiroVoto);
+    }
   } catch (error) {
-    console.error("Erro ao salvar voto:", error.code, error.message, error);
+    console.error("Erro ao salvar votos principais:", error.code, error.message, error);
     const codigo = error.code ? ` [${error.code}]` : "";
-    exibirFeedback(`Não foi possível salvar seu voto${codigo}. ${error.message || ""}`.trim());
-    btnSubmit.textContent = jaVotou ? "Salvar alteração" : "Confirmar voto";
+    exibirFeedback(`Não foi possível salvar seus votos principais${codigo}. ${error.message || ""}`.trim());
+    btnSubmit.textContent = jaVotou ? "Salvar alterações principais" : "Confirmar votos principais";
   } finally {
     btnSubmit.disabled = false;
     btnPrev.disabled = false;
@@ -388,6 +790,9 @@ async function salvarVoto() {
 async function fazerLogout(botao) {
   if (botao) botao.disabled = true;
   try {
+    if (salvamentosPendentes > 0) {
+      await filaSalvamento;
+    }
     await signOut(auth);
   } catch (error) {
     console.error("Erro ao sair:", error);
@@ -396,34 +801,64 @@ async function fazerLogout(botao) {
   }
 }
 
-// Eventos
+// Eventos do wizard
 btnPrev.addEventListener("click", () => {
   if (indiceAtual > 0) {
     indiceAtual -= 1;
     renderizarCategoria();
+  } else if (faseAtual === "secundarias") {
+    mostrarCheckpoint("retorno");
   }
 });
 
 btnNext.addEventListener("click", () => {
-  const cat = categorias[indiceAtual];
-  if (!respostas[cat.id]) {
+  const lista = obterListaFase();
+  const cat = lista[indiceAtual];
+
+  if (faseAtual === "obrigatorias" && !respostas[cat.id]) {
     exibirFeedback("Selecione uma opção antes de avançar.");
     return;
   }
-  if (indiceAtual < categorias.length - 1) {
+
+  if (indiceAtual < lista.length - 1) {
     indiceAtual += 1;
     renderizarCategoria();
   }
 });
 
-btnSubmit.addEventListener("click", salvarVoto);
+btnSubmit.addEventListener("click", () => {
+  if (faseAtual === "obrigatorias") {
+    salvarPrincipais();
+  } else {
+    irParaResumo();
+  }
+});
 
-btnEditBallot.addEventListener("click", () => {
-  elSuccess.hidden = true;
-  elWizard.hidden = false;
+btnClearAnswer.addEventListener("click", () => {
+  if (faseAtual !== "secundarias") return;
+  const cat = categoriasSecundarias[indiceAtual];
+  if (!cat || !respostas[cat.id]) return;
+
+  delete respostas[cat.id];
+  enfileirarSalvamentoSecundaria(cat.id, null);
   renderizarCategoria();
 });
 
+btnFinishEarly.addEventListener("click", () => irParaResumo());
+btnRetryAutosave.addEventListener("click", reenviarErrosAutosave);
+
+// Eventos do checkpoint
+btnGoSecondary.addEventListener("click", () => abrirFaseSecundarias(true));
+btnCheckpointSummary.addEventListener("click", () => irParaResumo());
+btnEditPrimary.addEventListener("click", () => abrirFasePrincipais(0));
+
+// Eventos do resumo
+btnSummaryRetrySave.addEventListener("click", reenviarErrosAutosave);
+btnSummaryMissingSecondary.addEventListener("click", () => abrirFaseSecundarias(true));
+btnEditBallotPrimary.addEventListener("click", () => abrirFasePrincipais(0));
+btnEditBallotSecondary.addEventListener("click", () => abrirFaseSecundarias(false));
+
+// Eventos globais
 btnRetry.addEventListener("click", () => window.location.reload());
 btnErrorLogout.addEventListener("click", () => fazerLogout(btnErrorLogout));
 btnLogout.addEventListener("click", () => fazerLogout(btnLogout));

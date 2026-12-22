@@ -68,7 +68,7 @@
     <section id="dashboard-state" class="res-dashboard" hidden>
       <header class="res-topbar">
         <div class="res-brand-group">
-          <span class="res-brand">Cuwards 2026</span>
+          <h1 class="res-brand">Cuwards 2026</h1>
           <span class="res-brand-tag">Apuração Admin</span>
         </div>
 
@@ -101,6 +101,7 @@
         <article class="res-kpi-card">
           <span class="res-kpi-label">Categorias no JSON</span>
           <strong id="kpi-categorias" class="res-kpi-value">0</strong>
+          <span id="kpi-categorias-sub" class="res-kpi-sub"></span>
         </article>
         <article class="res-kpi-card">
           <span class="res-kpi-label">Cédulas editadas</span>
@@ -114,27 +115,57 @@
         <ul id="alerts-list" class="res-alerts-list"></ul>
       </section>
 
-      <!-- Placar por categoria -->
-      <section aria-labelledby="placar-heading">
-        <div class="res-section-header">
-          <h1 id="placar-heading" class="res-section-title">Placar por categoria</h1>
-          <span class="res-section-meta">Os vencedores e empates são calculados direto das cédulas salvas em votos/.</span>
-        </div>
-        <div id="results-container" class="res-results-list"></div>
+      <!-- Painel 1: Categorias Principais (Obrigatórias) -->
+      <section class="res-panel res-panel-primary" aria-labelledby="placar-principais-heading">
+        <details class="res-panel-details">
+          <summary class="res-panel-summary">
+            <span class="res-panel-summary-main">
+              <span class="res-panel-title-row">
+                <span id="placar-principais-heading" class="res-section-title" role="heading" aria-level="2">Categorias Principais (Obrigatórias)</span>
+                <span id="primary-count-badge" class="res-panel-badge is-primary">0 categorias</span>
+              </span>
+              <span class="res-section-meta">Todos os votantes precisam responder estas categorias para concluir e entrar na contagem.</span>
+            </span>
+            <span class="res-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="res-panel-body">
+            <div id="primary-results-container" class="res-results-list"></div>
+          </div>
+        </details>
+      </section>
+
+      <!-- Painel 2: Categorias Secundárias (Opcionais) -->
+      <section id="secondary-panel" class="res-panel res-panel-secondary" hidden aria-labelledby="placar-secundarias-heading">
+        <details class="res-panel-details">
+          <summary class="res-panel-summary">
+            <span class="res-panel-summary-main">
+              <span class="res-panel-title-row">
+                <span id="placar-secundarias-heading" class="res-section-title" role="heading" aria-level="2">Categorias Secundárias (Opcionais)</span>
+                <span id="secondary-count-badge" class="res-panel-badge is-secondary">0 categorias</span>
+              </span>
+              <span class="res-section-meta">Categorias extras que podem ser puladas. As porcentagens refletem os votos válidos de cada categoria (votos em branco aparecem no rodapé).</span>
+            </span>
+            <span class="res-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="res-panel-body">
+            <div id="secondary-results-container" class="res-results-list"></div>
+          </div>
+        </details>
       </section>
 
       <!-- Auditoria individual (recolhida por padrão) -->
       <section class="res-ballots-card" aria-label="Auditoria das cédulas individuais">
         <details class="res-ballots-details">
           <summary class="res-ballots-summary">
-            Auditoria de cédulas registradas (<span id="ballots-count">0</span>)
+            <span>Auditoria de cédulas registradas (<span id="ballots-count">0</span>)</span>
+            <span class="res-chevron" aria-hidden="true"></span>
           </summary>
           <div id="ballots-container" class="res-ballots-list"></div>
         </details>
       </section>
 
       <p class="res-note">
-        Dica para a revelação ao vivo: a lista de quem votou em cada opção e a auditoria acima começam recolhidas para evitar spoiler acidental caso você compartilhe a tela.
+        Dica para a revelação ao vivo: os painéis, cada categoria, a lista de quem votou e a auditoria começam recolhidos para manter a tela limpa e evitar spoiler acidental caso você compartilhe a tela.
       </p>
     </section>
   </main>

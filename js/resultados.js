@@ -42,11 +42,18 @@ const elIntegrityDetail = document.getElementById("integrity-detail");
 const elKpiVotosReais = document.getElementById("kpi-votos-reais");
 const elKpiContadorCapa = document.getElementById("kpi-contador-capa");
 const elKpiCategorias = document.getElementById("kpi-categorias");
+const elKpiCategoriasSub = document.getElementById("kpi-categorias-sub");
 const elKpiEditados = document.getElementById("kpi-editados");
 
 const elAlertsSection = document.getElementById("alerts-section");
 const elAlertsList = document.getElementById("alerts-list");
-const elResultsContainer = document.getElementById("results-container");
+
+const elPrimaryCountBadge = document.getElementById("primary-count-badge");
+const elPrimaryResultsContainer = document.getElementById("primary-results-container");
+const elSecondaryPanel = document.getElementById("secondary-panel");
+const elSecondaryCountBadge = document.getElementById("secondary-count-badge");
+const elSecondaryResultsContainer = document.getElementById("secondary-results-container");
+
 const elBallotsCount = document.getElementById("ballots-count");
 const elBallotsContainer = document.getElementById("ballots-container");
 
@@ -178,20 +185,18 @@ function renderizarAlertas(categoriasOrfas, placar) {
   elAlertsSection.hidden = false;
 }
 
-function renderizarPlacar(placar, totalReal) {
-  elResultsContainer.replaceChildren();
-  const linhasResumo = [`CUWARDS 2026 — RESULTADO PARCIAL/FINAL`, `Total de votantes: ${totalReal}`, ""];
+function renderizarGrupoPlacar(listaPlacar, containerEl, linhasResumo) {
+  containerEl.replaceChildren();
 
-  if (placar.length === 0) {
+  if (listaPlacar.length === 0) {
     const p = document.createElement("p");
     p.className = "res-empty-text";
-    p.textContent = "Nenhuma categoria encontrada em data/categorias.json.";
-    elResultsContainer.appendChild(p);
-    resumoTexto = linhasResumo.join("\n");
+    p.textContent = "Nenhuma categoria neste grupo.";
+    containerEl.appendChild(p);
     return;
   }
 
-  for (const cat of placar) {
+  for (const cat of listaPlacar) {
     const ordenados = Array.from(cat.opcoes.values()).sort((a, b) => {
       if (b.votos !== a.votos) return b.votos - a.votos;
       return a.nome.localeCompare(b.nome, "pt-BR");
@@ -201,16 +206,40 @@ function renderizarPlacar(placar, totalReal) {
     const maiorVoto = ordenados.length > 0 ? ordenados[0].votos : 0;
     const lideres = maiorVoto > 0 ? ordenados.filter((item) => item.votos === maiorVoto) : [];
 
-    const card = document.createElement("article");
+    // Card recolhível (dropdown individual por categoria)
+    const card = document.createElement("details");
     card.className = "res-cat-card";
 
-    // Cabeçalho da categoria
-    const header = document.createElement("header");
-    header.className = "res-cat-header";
+    // Cabeçalho clicável (mostra apenas título + total de votos, sem spoiler)
+    const summaryEl = document.createElement("summary");
+    summaryEl.className = "res-cat-summary";
 
-    const title = document.createElement("h2");
+    const title = document.createElement("span");
     title.className = "res-cat-title";
     title.textContent = cat.nome;
+
+    const summaryRight = document.createElement("span");
+    summaryRight.className = "res-cat-summary-right";
+
+    const votesPill = document.createElement("span");
+    votesPill.className = "res-cat-votes-pill";
+    votesPill.textContent = totalValidos === 0
+      ? "Sem votos"
+      : `${totalValidos} ${totalValidos === 1 ? "voto" : "votos"}`;
+
+    const chevron = document.createElement("span");
+    chevron.className = "res-chevron";
+    chevron.setAttribute("aria-hidden", "true");
+
+    summaryRight.appendChild(votesPill);
+    summaryRight.appendChild(chevron);
+    summaryEl.appendChild(title);
+    summaryEl.appendChild(summaryRight);
+    card.appendChild(summaryEl);
+
+    // Conteúdo expandido da categoria
+    const body = document.createElement("div");
+    body.className = "res-cat-body";
 
     const metaRow = document.createElement("div");
     metaRow.className = "res-cat-meta";
@@ -240,12 +269,9 @@ function renderizarPlacar(placar, totalReal) {
 
     metaRow.appendChild(badge);
     metaRow.appendChild(catIdEl);
+    body.appendChild(metaRow);
 
-    header.appendChild(title);
-    header.appendChild(metaRow);
-    card.appendChild(header);
-
-    linhasResumo.push(`${cat.nome} — ${linhaResultado}`);
+    linhasResumo.push(`${cat.nome} — ${linhaResultado} (${totalValidos} ${totalValidos === 1 ? "voto válido" : "votos válidos"})`);
 
     // Lista de indicados
     const listEl = document.createElement("div");
@@ -324,23 +350,78 @@ function renderizarPlacar(placar, totalReal) {
       linhasResumo.push(`  ${index + 1}º ${item.nome}: ${item.votos} (${pctTexto}%)`);
     });
 
-    card.appendChild(listEl);
+    body.appendChild(listEl);
 
     // Rodapé da categoria
     const footer = document.createElement("footer");
     footer.className = "res-cat-footer";
     footer.textContent =
       `Votos válidos: ${totalValidos} • Em branco: ${cat.emBranco} • Inválidos/órfãos: ${cat.invalidos.length}`;
-    card.appendChild(footer);
+    body.appendChild(footer);
 
-    elResultsContainer.appendChild(card);
+    card.appendChild(body);
+    containerEl.appendChild(card);
     linhasResumo.push("");
+  }
+}
+
+function renderizarPlacar(placarPrincipais, placarSecundarias, totalReal) {
+  const linhasResumo = [`CUWARDS 2026 — RESULTADO PARCIAL/FINAL`, `Total de votantes: ${totalReal}`, ""];
+
+  elPrimaryCountBadge.textContent =
+    `${placarPrincipais.length} ${placarPrincipais.length === 1 ? "categoria" : "categorias"}`;
+  linhasResumo.push("=== CATEGORIAS PRINCIPAIS (OBRIGATÓRIAS) ===", "");
+  renderizarGrupoPlacar(placarPrincipais, elPrimaryResultsContainer, linhasResumo);
+
+  if (placarSecundarias.length > 0) {
+    elSecondaryPanel.hidden = false;
+    elSecondaryCountBadge.textContent =
+      `${placarSecundarias.length} ${placarSecundarias.length === 1 ? "categoria" : "categorias"}`;
+    linhasResumo.push("=== CATEGORIAS SECUNDÁRIAS (OPCIONAIS) ===", "");
+    renderizarGrupoPlacar(placarSecundarias, elSecondaryResultsContainer, linhasResumo);
+  } else {
+    elSecondaryPanel.hidden = true;
+    elSecondaryResultsContainer.replaceChildren();
   }
 
   resumoTexto = linhasResumo.join("\n").trim();
 }
 
-function renderizarCedulas(cedulas, categorias) {
+function criarBlocoRespostasCedula(titulo, listaCats, respostas, mapaCategorias) {
+  const wrapper = document.createElement("div");
+  wrapper.className = "res-ballot-subgroup";
+
+  const subTitle = document.createElement("h4");
+  subTitle.className = "res-ballot-subgroup-title";
+  const respondidas = listaCats.filter((c) => Boolean(respostas[c.id])).length;
+  subTitle.textContent = `${titulo} (${respondidas}/${listaCats.length})`;
+  wrapper.appendChild(subTitle);
+
+  for (const cat of listaCats) {
+    const valor = respostas[cat.id];
+    const row = document.createElement("p");
+    row.className = "res-ballot-answer-row";
+
+    const label = document.createTextNode(`${cat.nome}: `);
+    const strong = document.createElement("strong");
+
+    if (!valor) {
+      strong.textContent = "(em branco)";
+      strong.className = "is-muted";
+    } else {
+      const ind = mapaCategorias.get(cat.id)?.indicados.find((i) => i.id === valor);
+      strong.textContent = ind ? ind.nome : `${valor} (id fora do JSON)`;
+    }
+
+    row.appendChild(label);
+    row.appendChild(strong);
+    wrapper.appendChild(row);
+  }
+
+  return wrapper;
+}
+
+function renderizarCedulas(cedulas, categoriasPrincipais, categoriasSecundarias) {
   elBallotsCount.textContent = String(cedulas.length);
   elBallotsContainer.replaceChildren();
 
@@ -352,7 +433,9 @@ function renderizarCedulas(cedulas, categorias) {
     return;
   }
 
-  const mapaCategorias = new Map(categorias.map((c) => [c.id, c]));
+  const todas = [...categoriasPrincipais, ...categoriasSecundarias];
+  const mapaCategorias = new Map(todas.map((c) => [c.id, c]));
+  const idsValidos = new Set(todas.map((c) => c.id));
 
   for (const cedula of cedulas) {
     const item = document.createElement("article");
@@ -395,29 +478,39 @@ function renderizarCedulas(cedulas, categorias) {
     const answers = document.createElement("div");
     answers.className = "res-ballot-answers";
 
-    const chaves = Object.keys(cedula.respostas);
-    if (chaves.length === 0) {
-      const row = document.createElement("p");
-      row.className = "res-ballot-answer-row";
-      row.textContent = "(sem respostas registradas)";
-      answers.appendChild(row);
-    } else {
-      for (const catId of chaves) {
-        const valor = cedula.respostas[catId];
-        const cat = mapaCategorias.get(catId);
-        const ind = cat ? cat.indicados.find((i) => i.id === valor) : null;
+    if (categoriasPrincipais.length > 0) {
+      answers.appendChild(
+        criarBlocoRespostasCedula("Principais", categoriasPrincipais, cedula.respostas, mapaCategorias)
+      );
+    }
 
+    if (categoriasSecundarias.length > 0) {
+      answers.appendChild(
+        criarBlocoRespostasCedula("Secundárias", categoriasSecundarias, cedula.respostas, mapaCategorias)
+      );
+    }
+
+    const chavesOrfas = Object.keys(cedula.respostas).filter((catId) => !idsValidos.has(catId));
+    if (chavesOrfas.length > 0) {
+      const orfasWrap = document.createElement("div");
+      orfasWrap.className = "res-ballot-subgroup";
+
+      const orfasTitle = document.createElement("h4");
+      orfasTitle.className = "res-ballot-subgroup-title";
+      orfasTitle.textContent = `Fora do JSON (${chavesOrfas.length})`;
+      orfasWrap.appendChild(orfasTitle);
+
+      for (const catId of chavesOrfas) {
         const row = document.createElement("p");
         row.className = "res-ballot-answer-row";
-
-        const label = document.createTextNode(`${cat ? cat.nome : catId}: `);
+        row.appendChild(document.createTextNode(`${catId}: `));
         const strong = document.createElement("strong");
-        strong.textContent = ind ? ind.nome : `${valor} (id fora do JSON)`;
-
-        row.appendChild(label);
+        strong.textContent = `${cedula.respostas[catId]} (categoria ausente no JSON)`;
         row.appendChild(strong);
-        answers.appendChild(row);
+        orfasWrap.appendChild(row);
       }
+
+      answers.appendChild(orfasWrap);
     }
 
     item.appendChild(head);
@@ -444,6 +537,9 @@ async function carregarApuracao(user) {
       getDoc(doc(db, "meta", "estatisticas"))
     ]);
 
+    const categoriasPrincipais = categorias.filter((c) => c.tipo !== "secundaria");
+    const categoriasSecundarias = categorias.filter((c) => c.tipo === "secundaria");
+
     const totalReal = votosSnap.size;
     const statsExiste = statsSnap.exists();
     const totalContador = statsExiste ? statsSnap.data().totalVotantes : null;
@@ -452,6 +548,7 @@ async function carregarApuracao(user) {
     const placar = categorias.map((cat) => ({
       id: cat.id,
       nome: cat.nome,
+      tipo: cat.tipo === "secundaria" ? "secundaria" : "obrigatoria",
       opcoes: new Map(
         (Array.isArray(cat.indicados) ? cat.indicados : []).map((ind) => [
           ind.id,
@@ -515,14 +612,19 @@ async function carregarApuracao(user) {
 
     cedulas.sort((a, b) => b.ordenacaoMs - a.ordenacaoMs);
 
+    const placarPrincipais = placar.filter((c) => c.tipo === "obrigatoria");
+    const placarSecundarias = placar.filter((c) => c.tipo === "secundaria");
+
     elAdminUserInfo.textContent = user.email || user.displayName || "Admin";
     elKpiCategorias.textContent = String(categorias.length);
+    elKpiCategoriasSub.textContent =
+      `${categoriasPrincipais.length} princ. • ${categoriasSecundarias.length} sec.`;
     elKpiEditados.textContent = String(totalEditados);
 
     renderizarIntegridade({ totalReal, statsExiste, totalContador, contadorEhInteiro });
     renderizarAlertas(categoriasOrfas, placar);
-    renderizarPlacar(placar, totalReal);
-    renderizarCedulas(cedulas, categorias);
+    renderizarPlacar(placarPrincipais, placarSecundarias, totalReal);
+    renderizarCedulas(cedulas, categoriasPrincipais, categoriasSecundarias);
 
     ultimoUidCarregado = user.uid;
     mostrarTela("dashboard");

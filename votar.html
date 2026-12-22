@@ -43,15 +43,23 @@
       <div id="ballot-status" class="ballot-status" aria-live="polite"></div>
 
       <!-- Etapa de votação (wizard) -->
-      <section id="wizard-panel" class="vote-card">
+      <section id="wizard-panel" class="vote-card" hidden>
         <div class="progress-area">
+          <div class="phase-row">
+            <span id="phase-badge" class="phase-badge is-primary">Categorias Principais (obrigatórias)</span>
+          </div>
           <div class="progress-meta">
-            <span id="progress-text">Categoria 1 de 1</span>
+            <span id="progress-text">Categoria 1 de 8</span>
             <span id="progress-percent">0% respondido</span>
           </div>
           <div class="progress-track" aria-hidden="true">
             <div id="progress-fill" class="progress-fill"></div>
           </div>
+        </div>
+
+        <div id="autosave-bar" class="autosave-bar is-idle" hidden aria-live="polite">
+          <span id="autosave-text" class="autosave-text">Cada escolha é salva automaticamente. Você pode pular qualquer categoria secundária.</span>
+          <button id="btn-retry-autosave" class="autosave-retry-btn" type="button" hidden>Tentar salvar novamente</button>
         </div>
 
         <header class="category-header">
@@ -66,11 +74,34 @@
         <footer class="wizard-actions">
           <button id="btn-prev" class="vote-btn vote-btn-ghost" type="button" hidden>Anterior</button>
           <button id="btn-next" class="vote-btn vote-btn-primary" type="button" hidden>Próxima</button>
-          <button id="btn-submit" class="vote-btn vote-btn-primary" type="button" hidden>Confirmar voto</button>
+          <button id="btn-submit" class="vote-btn vote-btn-primary" type="button" hidden>Confirmar votos principais</button>
         </footer>
+
+        <div id="wizard-secondary-links" class="wizard-secondary-links" hidden>
+          <button id="btn-clear-answer" class="text-link-btn" type="button" hidden>Limpar escolha desta categoria</button>
+          <button id="btn-finish-early" class="text-link-btn text-link-gold" type="button" hidden>Finalizar e ver resumo</button>
+        </div>
       </section>
 
-      <!-- Confirmação após salvar -->
+      <!-- Tela intermediária: principais concluídas, aviso sobre secundárias -->
+      <section id="checkpoint-state" class="vote-card checkpoint-card" hidden aria-live="polite">
+        <img
+          src="img/trofeu-pumbinha.jpg"
+          alt="Troféu dourado do Cuwards 2026"
+          class="success-trophy"
+        >
+        <h1 class="success-title" id="checkpoint-title">Votos principais registrados!</h1>
+        <p class="success-subtitle" id="checkpoint-subtitle"></p>
+        <p class="checkpoint-pill" id="checkpoint-stats"></p>
+
+        <div class="checkpoint-actions">
+          <button id="btn-edit-primary" class="vote-btn vote-btn-primary" type="button">Revisar categorias principais</button>
+          <button id="btn-go-secondary" class="vote-btn vote-btn-primary" type="button">Responder categorias secundárias</button>
+          <button id="btn-checkpoint-summary" class="vote-btn vote-btn-ghost" type="button">Ver resumo e encerrar</button>
+        </div>
+      </section>
+
+      <!-- Resumo final -->
       <section id="success-state" class="vote-card success-card" hidden aria-live="polite">
         <img
           src="img/trofeu-pumbinha.jpg"
@@ -80,11 +111,34 @@
         <h1 class="success-title" id="success-title">Voto registrado!</h1>
         <p class="success-subtitle" id="success-subtitle"></p>
 
-        <ul id="summary-list" class="summary-list"></ul>
+        <div id="summary-autosave-warning" class="summary-warning" hidden role="alert">
+          <span id="summary-autosave-warning-text"></span>
+          <button id="btn-summary-retry-save" class="autosave-retry-btn" type="button">Tentar salvar pendentes</button>
+        </div>
 
-        <div class="state-actions">
-          <button id="btn-edit-ballot" class="vote-btn vote-btn-primary" type="button">Alterar meu voto</button>
-          <button id="btn-success-logout" class="vote-btn vote-btn-ghost" type="button">Sair / trocar conta</button>
+        <div class="summary-group">
+          <div class="summary-group-header">
+            <h2 class="summary-group-title">Categorias Principais (obrigatórias)</h2>
+            <span id="summary-primary-count" class="summary-group-count"></span>
+          </div>
+          <ul id="summary-primary-list" class="summary-list"></ul>
+        </div>
+
+        <div id="summary-secondary-section" class="summary-group" hidden>
+          <div class="summary-group-header">
+            <h2 class="summary-group-title">Categorias Secundárias (opcionais)</h2>
+            <span id="summary-secondary-count" class="summary-group-count"></span>
+          </div>
+          <ul id="summary-secondary-list" class="summary-list"></ul>
+        </div>
+
+        <div class="summary-actions">
+          <button id="btn-summary-missing-secondary" class="vote-btn vote-btn-primary" type="button" hidden>Responder secundárias faltantes</button>
+          <div class="state-actions">
+            <button id="btn-edit-ballot-primary" class="vote-btn vote-btn-ghost" type="button">Alterar principais</button>
+            <button id="btn-edit-ballot-secondary" class="vote-btn vote-btn-ghost" type="button" hidden>Alterar secundárias</button>
+          </div>
+          <button id="btn-success-logout" class="text-link-btn" type="button">Sair / trocar conta</button>
         </div>
       </section>
     </section>
