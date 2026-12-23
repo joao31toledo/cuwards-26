@@ -60,7 +60,18 @@
           "id": "xulia",
           "nome": "Xulia",
           "legenda": "",
-          "foto": "img/xulia.jpg"
+          "foto": "img/xulia.png"
+        },{
+          "id": "cho",
+          "nome": "Cho",
+          "legenda": "",
+          "foto": "img/cho.png"
+        },
+        {
+          "id": "tepes",
+          "nome": "Tepes",
+          "legenda": "",
+          "foto": "img/tepes.jpeg"
         }
       ]
     },
