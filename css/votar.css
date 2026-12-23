@@ -307,7 +307,7 @@
 /* =========================
    Grade de Indicados
    Mobile: 1 coluna (scroll vertical)
-   Desktop (>= 900px): todos numa linha só ocupando a largura inteira
+   Desktop (>= 900px): até 6 numa linha só; 7+ quebra em duas linhas
    ========================= */
 .nominees-grid {
   display: grid;
@@ -696,7 +696,7 @@
 }
 
 /* =========================
-   Desktop (>= 900px) — Todos os indicados em linha única, ocupando a tela
+   Desktop (>= 900px) — Até 6 em linha única; 7+ quebra em duas linhas
    ========================= */
 @media (min-width: 900px) {
   .vote-shell {
@@ -762,6 +762,71 @@
   .nominee-media {
     aspect-ratio: 4 / 5;
     max-height: 44vh;
+  }
+
+  /* Mais de 6 indicados: quebra em 2 linhas balanceadas */
+  .nominees-grid:has(.nominee-card:nth-child(7)) {
+    grid-auto-flow: row;
+    grid-auto-columns: unset;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .nominees-grid:has(.nominee-card:nth-child(7)) .nominee-media {
+    aspect-ratio: 1 / 1;
+    max-height: 27vh;
+  }
+
+  /* Exatamente 7 indicados: 4 em cima + 3 centralizados embaixo */
+  .nominees-grid:has(.nominee-card:nth-child(7)):not(:has(.nominee-card:nth-child(8))) {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .nominees-grid:has(.nominee-card:nth-child(7)):not(:has(.nominee-card:nth-child(8))) .nominee-card {
+    grid-column: span 2;
+  }
+
+  .nominees-grid:has(.nominee-card:nth-child(7)):not(:has(.nominee-card:nth-child(8))) .nominee-card:nth-child(5) {
+    grid-column: 2 / span 2;
+  }
+
+  /* 9 ou 10 indicados: 5 colunas */
+  .nominees-grid:has(.nominee-card:nth-child(9)) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    max-width: 1460px;
+  }
+
+  /* Exatamente 9 indicados: 5 em cima + 4 centralizados embaixo */
+  .nominees-grid:has(.nominee-card:nth-child(9)):not(:has(.nominee-card:nth-child(10))) {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+
+  .nominees-grid:has(.nominee-card:nth-child(9)):not(:has(.nominee-card:nth-child(10))) .nominee-card {
+    grid-column: span 2;
+  }
+
+  .nominees-grid:has(.nominee-card:nth-child(9)):not(:has(.nominee-card:nth-child(10))) .nominee-card:nth-child(6) {
+    grid-column: 2 / span 2;
+  }
+
+  /* 11 ou mais indicados: 6 colunas */
+  .nominees-grid:has(.nominee-card:nth-child(11)) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    max-width: none;
+  }
+
+  /* Exatamente 11 indicados: 6 em cima + 5 centralizados embaixo */
+  .nominees-grid:has(.nominee-card:nth-child(11)):not(:has(.nominee-card:nth-child(12))) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .nominees-grid:has(.nominee-card:nth-child(11)):not(:has(.nominee-card:nth-child(12))) .nominee-card {
+    grid-column: span 2;
+  }
+
+  .nominees-grid:has(.nominee-card:nth-child(11)):not(:has(.nominee-card:nth-child(12))) .nominee-card:nth-child(7) {
+    grid-column: 2 / span 2;
   }
 
   .nominee-badge {

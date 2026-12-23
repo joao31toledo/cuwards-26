@@ -415,7 +415,7 @@
           "id": "meg",
           "nome": "Meg",
           "legenda": "",
-          "foto": ""
+          "foto": "img/pet-ano-meg.jpg"
         },
         {
           "id": "luis-inacio",
@@ -427,7 +427,7 @@
           "id": "charlie",
           "nome": "Charlie",
           "legenda": "",
-          "foto": ""
+          "foto": "img/pet-ano-charlie.jpg"
         },
         {
           "id": "luna",
@@ -447,11 +447,17 @@
           "legenda": "",
           "foto": ""
         },
+                {
+          "id": "barney",
+          "nome": "Barney",
+          "legenda": "",
+          "foto": "img/pet-ano-barney.jpg"
+        },
         {
           "id": "oreo",
           "nome": "Oreo",
           "legenda": "",
-          "foto": ""
+          "foto": "img/pet-ano-oreo.jpg"
         },
         {
           "id": "perona",
@@ -617,7 +623,7 @@
           "id": "culivrinho",
           "nome": "Culivrinho",
           "legenda": "",
-          "foto": ""
+          "foto": "img/acabou-culivrinho.jpg"
         },
         {
           "id": "curidometro",
