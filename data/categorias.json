@@ -38,6 +38,31 @@
           "foto": "img/cubirela.jpeg"
         }
       ]
+    },{
+      "id": "revelacao-do-ano",
+      "nome": "Revelação do Ano",
+      "tipo": "obrigatoria",
+      "descricao": "",
+      "indicados": [
+        {
+          "id": "nnamis",
+          "nome": "Nnamis",
+          "legenda": "",
+          "foto": "img/nnamis.jpeg"
+        },
+        {
+          "id": "laulau",
+          "nome": "Laulau",
+          "legenda": "",
+          "foto": "img/laulau.jpg"
+        },
+        {
+          "id": "xulia",
+          "nome": "Xulia",
+          "legenda": "",
+          "foto": "img/xulia.jpg"
+        }
+      ]
     },
     {
       "id": "cuniler-mais-amargo",
