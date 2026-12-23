@@ -463,7 +463,7 @@
           "id": "perona",
           "nome": "Perona",
           "legenda": "",
-          "foto": ""
+          "foto": "img/pet-ano-perona.jpg"
         }
       ]
     },
@@ -725,7 +725,7 @@
           "id": "kauas",
           "nome": "Kauas",
           "legenda": "Kauas & Kami",
-          "foto": "img/kauan.png"
+          "foto": "img/fa-kauan-kami.jpg"
         },
         {
           "id": "miranha",
