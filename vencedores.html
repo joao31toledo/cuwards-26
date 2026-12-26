@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vencedores — Cuwards 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/vencedores.css">
+</head>
+<body class="winners-page">
+
+  <main class="winners-shell">
+    <!-- Topo -->
+    <header class="winners-topbar">
+      <div class="winners-brand-group">
+        <span class="winners-brand">Cuwards 2026</span>
+        <span class="winners-tag">Categorias Secundárias</span>
+      </div>
+
+      <div class="winners-top-actions">
+        <span class="winners-counter" id="slide-counter" aria-live="polite">0 / 0</span>
+        <button type="button" class="winners-pill-btn" id="btn-toggle-overview" aria-pressed="false">
+          Ver todos
+        </button>
+      </div>
+    </header>
+
+    <!-- Barra de progresso -->
+    <div class="winners-progress-track" aria-hidden="true">
+      <div class="winners-progress-fill" id="progress-fill"></div>
+    </div>
+
+    <!-- Carregando -->
+    <section class="winners-state" id="state-loading">
+      <div class="winners-spinner" aria-hidden="true"></div>
+      <p class="winners-state-text">Preparando os troféus...</p>
+    </section>
+
+    <!-- Erro -->
+    <section class="winners-state" id="state-error" hidden>
+      <p class="winners-state-title">Não foi possível carregar os vencedores</p>
+      <p class="winners-state-text" id="state-error-text">Verifique se o arquivo data/vencedores.json está publicado.</p>
+      <button type="button" class="winners-nav-btn is-primary" id="btn-retry">Tentar novamente</button>
+    </section>
+
+    <!-- Modo Slides -->
+    <section class="winners-stage" id="stage-slides" hidden aria-label="Apresentação dos vencedores das categorias secundárias">
+      <article class="winner-slide" id="winner-slide">
+        <!-- Troféu personalizado -->
+        <div class="winner-trophy-col">
+          <div class="winner-trophy-frame">
+            <img
+              id="winner-trophy-img"
+              class="winner-trophy-img"
+              src="img/trofeu-pumbinha.jpg"
+              alt="Troféu Cuwards 2026"
+            >
+          </div>
+        </div>
+
+        <!-- Categoria e Campeão em destaque -->
+        <div class="winner-info-col">
+          <p class="winner-eyebrow" id="winner-eyebrow">CATEGORIA SECUNDÁRIA</p>
+          <h1 class="winner-category" id="winner-category"></h1>
+
+          <div class="champion-panel">
+            <span class="champion-label" id="champion-label">Campeão</span>
+            <p class="champion-name" id="champion-name"></p>
+            <p class="champion-caption" id="champion-caption" hidden></p>
+            <span class="champion-percent" id="champion-percent" hidden></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Controles -->
+      <nav class="winners-controls" aria-label="Navegação entre slides">
+        <button type="button" class="winners-nav-btn" id="btn-prev">← Anterior</button>
+        <div class="winners-dots" id="winners-dots" aria-label="Ir para categoria"></div>
+        <button type="button" class="winners-nav-btn is-primary" id="btn-next">Próximo →</button>
+      </nav>
+
+      <p class="winners-hint">Use as setas do teclado (← / →), Espaço ou deslize para o lado</p>
+    </section>
+
+    <!-- Modo Visão Geral -->
+    <section class="winners-overview" id="stage-overview" hidden aria-label="Resumo de todas as categorias secundárias">
+      <div class="overview-header">
+        <h1 class="overview-title">Todos os Vencedores — Secundárias</h1>
+        <p class="overview-subtitle">Clique em qualquer card para abrir o troféu em tela cheia.</p>
+      </div>
+      <div class="overview-grid" id="overview-grid"></div>
+    </section>
+  </main>
+
+  <script src="js/vencedores.js"></script>
+</body>
+</html>

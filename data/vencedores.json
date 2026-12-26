@@ -1,0 +1,139 @@
+{
+  "versao": 2,
+  "titulo": "Cuwards 2026",
+  "subtitulo": "Vencedores das Categorias Secundárias",
+  "categorias": [
+    {
+      "id": "preconceituoso-do-ano",
+      "nome": "Preconceituoso do Ano",
+      "trofeu": "img/trofeus/preconceituoso-do-ano.jpg",
+      "rotuloCampeao": "Campeã",
+      "campeao": {
+        "nome": "Cubirela",
+        "legenda": "todos os preconceitos do mundo",
+        "percentual": 86.4
+      }
+    },
+    {
+      "id": "momento-tec-do-ano",
+      "nome": "Momento Tec do Ano",
+      "trofeu": "img/trofeus/momento-tec-do-ano.jpg",
+      "rotuloCampeao": "Campeão",
+      "campeao": {
+        "nome": "Cubolão da Copa",
+        "legenda": "",
+        "percentual": 68.2
+      }
+    },
+    {
+      "id": "pet-do-ano",
+      "nome": "Pet do Ano",
+      "trofeu": "img/trofeus/pet-do-ano.jpg",
+      "rotuloCampeao": "Empate — Campeões",
+      "campeao": {
+        "nome": "Charlie & Meg",
+        "legenda": "Empate no 1º lugar (6 votos cada)",
+        "percentual": 27.3
+      }
+    },
+    {
+      "id": "retorno-do-ano",
+      "nome": "Retorno do Ano",
+      "trofeu": "img/trofeus/retorno-do-ano.jpg",
+      "rotuloCampeao": "Campeão",
+      "campeao": {
+        "nome": "Pino",
+        "legenda": "voltou pro cunil",
+        "percentual": 40.9
+      }
+    },
+    {
+      "id": "culto-do-ano",
+      "nome": "Culto do Ano",
+      "trofeu": "img/trofeus/culto-do-ano.jpg",
+      "rotuloCampeao": "Campeão",
+      "campeao": {
+        "nome": "Red Tockers",
+        "legenda": "entrou no mestrado",
+        "percentual": 36.4
+      }
+    },
+    {
+      "id": "melhor-jogador-de-LOL-do-ano",
+      "nome": "Melhor Jogador de LOL do Ano",
+      "trofeu": "img/trofeus/melhor-jogador-de-LOL-do-ano.jpg",
+      "rotuloCampeao": "Empate — Campeões",
+      "campeao": {
+        "nome": "Joulker & Katiau",
+        "legenda": "Empate no 1º lugar (de Lillia e de Blitz • 6 votos cada)",
+        "percentual": 27.3
+      }
+    },
+    {
+      "id": "figurinha-do-ano",
+      "nome": "Figurinha do Ano",
+      "trofeu": "img/trofeus/figurinha-do-ano.jpg",
+      "rotuloCampeao": "Campeã",
+      "campeao": {
+        "nome": "ex da baobei",
+        "legenda": "",
+        "percentual": 31.8
+      }
+    },
+    {
+      "id": "ainda-bem-que-acabou",
+      "nome": "Categoria \"Ainda Bem que Acabou\" do Ano",
+      "trofeu": "img/trofeus/ainda-bem-que-acabou.jpg",
+      "rotuloCampeao": "Campeão",
+      "campeao": {
+        "nome": "Anime Idle",
+        "legenda": "",
+        "percentual": 45.5
+      }
+    },
+    {
+      "id": "melhor-obra-de-audiovisual-do-ano",
+      "nome": "Melhor Obra de Audiovisual do Ano",
+      "trofeu": "img/trofeus/melhor-obra-de-audiovisual-do-ano.jpg",
+      "rotuloCampeao": "Campeã",
+      "campeao": {
+        "nome": "Joulker no Paulo Vita Show",
+        "legenda": "",
+        "percentual": 72.7
+      }
+    },
+    {
+      "id": "melhor-representante-de-minoria-do-cunil",
+      "nome": "Melhor Representante de Minoria do Cunil",
+      "trofeu": "img/trofeus/melhor-representante-de-minoria-do-cunil.jpg",
+      "rotuloCampeao": "Campeão",
+      "campeao": {
+        "nome": "Ryan",
+        "legenda": "viado",
+        "percentual": 50.0
+      }
+    },
+    {
+      "id": "melhor-fa-de-gente-duvidosa",
+      "nome": "Melhor Fã de Gente Duvidosa",
+      "trofeu": "img/trofeus/melhor-fa-de-gente-duvidosa.jpg",
+      "rotuloCampeao": "Campeão",
+      "campeao": {
+        "nome": "Miranha",
+        "legenda": "Miranha & Neymar",
+        "percentual": 50.0
+      }
+    },
+    {
+      "id": "pessoa-que-deveria-voltar-a-amizade-com-o-kauan",
+      "nome": "Pessoa que deveria voltar a amizade com o Kauan",
+      "trofeu": "img/trofeus/pessoa-que-deveria-voltar-a-amizade-com-o-kauan.jpg",
+      "rotuloCampeao": "Campeã",
+      "campeao": {
+        "nome": "Irmã dele",
+        "legenda": "",
+        "percentual": 50.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,550 @@
+/* =========================
+   Página de Vencedores (Slides — Secundárias)
+   ========================= */
+[hidden] {
+  display: none !important;
+}
+
+.winners-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+.winners-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 1rem 1rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+/* Topo */
+.winners-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.winners-brand-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.85rem;
+}
+
+.winners-brand {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold-main) 60%, var(--gold-dark) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.winners-tag {
+  padding: 0.24rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 178, 82, 0.35);
+  background: rgba(216, 178, 82, 0.09);
+  color: var(--gold-bright);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.winners-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.winners-counter {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+
+.winners-pill-btn {
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 178, 82, 0.42);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--gold-bright);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.winners-pill-btn:hover {
+  background: rgba(216, 178, 82, 0.14);
+  border-color: var(--gold-main);
+}
+
+/* Progresso */
+.winners-progress-track {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.winners-progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold-dark) 0%, var(--gold-main) 60%, var(--gold-bright) 100%);
+  transition: width 0.28s ease;
+}
+
+/* Estados (Carregando / Erro) */
+.winners-state {
+  margin: auto;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.9rem;
+  padding: 2.5rem 1.5rem;
+}
+
+.winners-spinner {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid rgba(216, 178, 82, 0.22);
+  border-top-color: var(--gold-main);
+  animation: winnersSpin 0.85s linear infinite;
+}
+
+@keyframes winnersSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.winners-state-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--gold-bright);
+}
+
+.winners-state-text {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Palco do slide */
+.winners-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.15rem;
+}
+
+.winner-slide {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  border-radius: 22px;
+  border: 1.5px solid var(--gold-border);
+  background:
+    radial-gradient(circle at 75% 40%, rgba(216, 178, 82, 0.08), transparent 55%),
+    linear-gradient(160deg, rgba(34, 16, 19, 0.94) 0%, rgba(11, 7, 8, 0.97) 100%);
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.72);
+  padding: 1.35rem;
+}
+
+.winner-slide.is-animating .winner-trophy-frame {
+  animation: trophyIn 0.38s ease both;
+}
+
+.winner-slide.is-animating .winner-info-col {
+  animation: infoIn 0.38s ease both;
+}
+
+@keyframes trophyIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes infoIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Troféu */
+.winner-trophy-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.winner-trophy-frame {
+  position: relative;
+  width: min(100%, 400px);
+  aspect-ratio: 3 / 4;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2px solid rgba(216, 178, 82, 0.65);
+  background: #0d0708;
+  box-shadow:
+    0 0 0 1px rgba(255, 241, 191, 0.18),
+    0 0 42px rgba(216, 178, 82, 0.14),
+    0 22px 48px rgba(0, 0, 0, 0.72);
+}
+
+.winner-trophy-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+/* Informações */
+.winner-info-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.15rem;
+  padding: 0.35rem 0.15rem 0.6rem;
+}
+
+.winner-eyebrow {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.winner-category {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4.2vw, 2.55rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold-main) 60%, var(--gold-dark) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.75));
+}
+
+/* Campeão em destaque */
+.champion-panel {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 1.7rem 1.5rem;
+  border-radius: 18px;
+  border: 1.5px solid rgba(216, 178, 82, 0.6);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 241, 191, 0.13), transparent 62%),
+    linear-gradient(180deg, rgba(216, 178, 82, 0.16) 0%, rgba(71, 6, 16, 0.46) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 241, 191, 0.28),
+    0 18px 40px rgba(0, 0, 0, 0.46),
+    0 0 32px rgba(216, 178, 82, 0.1);
+}
+
+.champion-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 178, 82, 0.48);
+  background: rgba(216, 178, 82, 0.14);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.champion-name {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5.6vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.1;
+  background: linear-gradient(180deg, #fff8de 0%, var(--gold-bright) 42%, var(--gold-main) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.72));
+  overflow-wrap: break-word;
+}
+
+.champion-caption {
+  font-size: 1rem;
+  line-height: 1.45;
+  color: rgba(245, 239, 230, 0.8);
+}
+
+.champion-percent {
+  margin-top: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.46rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 241, 191, 0.5);
+  background: rgba(9, 5, 6, 0.6);
+  color: var(--gold-bright);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
+}
+
+/* Navegação */
+.winners-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.winners-nav-btn {
+  min-height: 46px;
+  padding: 0.65rem 1.25rem;
+  border-radius: 12px;
+  border: 1px solid rgba(216, 178, 82, 0.4);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--gold-bright);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.18s ease, opacity 0.18s ease;
+}
+
+.winners-nav-btn.is-primary {
+  border: 1.5px solid var(--gold-main);
+  background: linear-gradient(180deg, var(--btn-red-top) 0%, var(--btn-red-bottom) 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(71, 6, 16, 0.55);
+}
+
+.winners-nav-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: rgba(216, 178, 82, 0.12);
+}
+
+.winners-nav-btn.is-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, var(--btn-red-hover-top) 0%, var(--btn-red-hover-bottom) 100%);
+}
+
+.winners-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.winners-nav-btn:focus-visible,
+.winners-pill-btn:focus-visible,
+.winners-dot:focus-visible,
+.overview-card:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+
+.winners-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  order: 3;
+  width: 100%;
+}
+
+.winners-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.winners-dot.is-active {
+  width: 26px;
+  background: linear-gradient(90deg, var(--gold-main) 0%, var(--gold-bright) 100%);
+}
+
+.winners-hint {
+  text-align: center;
+  font-size: 0.78rem;
+  color: rgba(185, 171, 162, 0.72);
+}
+
+/* Visão Geral */
+.winners-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-bottom: 1.5rem;
+}
+
+.overview-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.overview-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  color: var(--gold-bright);
+}
+
+.overview-subtitle {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 1rem;
+}
+
+.overview-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(216, 178, 82, 0.32);
+  background: rgba(16, 9, 11, 0.88);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.2s ease;
+}
+
+.overview-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-main);
+}
+
+.overview-thumb {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+  background: #0d0708;
+}
+
+.overview-body {
+  padding: 0.75rem 0.85rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.overview-cat {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.overview-winner {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+}
+
+.overview-pct {
+  font-size: 0.8rem;
+  color: var(--gold-main);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Desktop */
+@media (min-width: 900px) {
+  .winners-shell {
+    padding: 1.35rem 2rem 2rem;
+    gap: 1.1rem;
+  }
+
+  .winner-slide {
+    grid-template-columns: minmax(320px, 46%) 1fr;
+    gap: clamp(2rem, 3.8vw, 3.5rem);
+    padding: clamp(1.75rem, 2.8vw, 2.75rem);
+  }
+
+  .winner-trophy-frame {
+    width: min(100%, 480px, calc(66vh * 0.75));
+  }
+
+  .winner-info-col {
+    align-items: flex-start;
+    text-align: left;
+    gap: 1.35rem;
+  }
+
+  .champion-panel {
+    align-items: flex-start;
+    padding: 2rem 2.25rem;
+  }
+
+  .winners-controls {
+    flex-wrap: nowrap;
+  }
+
+  .winners-dots {
+    order: 0;
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .winner-slide.is-animating .winner-trophy-frame,
+  .winner-slide.is-animating .winner-info-col,
+  .winners-spinner {
+    animation: none;
+  }
+}
